@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  turbopack: {
+    // Pin the workspace root: a stray lockfile in the home directory
+    // otherwise makes Next mis-infer it.
+    root: __dirname,
+  },
 };
 
 export default nextConfig;
