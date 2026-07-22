@@ -90,7 +90,7 @@
 
   /* Infinite client-logo loop */
   .animate-marquee {
-    animation: marquee 40s linear infinite;
+    animation: marquee 80s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
