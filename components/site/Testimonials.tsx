@@ -29,7 +29,8 @@ export function Testimonials({ title }: TestimonialsProps) {
     ]);
 
   return (
-    <section className="container-x py-24 md:py-36">
+    <section className="bg-accent text-ink">
+      <div className="container-x py-24 md:py-36">
       {title && (
         <TextReveal
           as="h2"
@@ -38,7 +39,7 @@ export function Testimonials({ title }: TestimonialsProps) {
         />
       )}
 
-      <div className="overflow-hidden border-t border-ink/15">
+      <div className="overflow-hidden border-t border-ink/25">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={index}
@@ -53,14 +54,14 @@ export function Testimonials({ title }: TestimonialsProps) {
                 key={t.author}
                 className={`flex flex-col justify-between gap-10 ${
                   i === 1
-                    ? "border-t border-ink/15 pt-12 md:border-t-0 md:border-l md:pl-14 md:pt-0"
+                    ? "border-t border-ink/25 pt-12 md:border-t-0 md:border-l md:pl-14 md:pt-0"
                     : "md:pr-14"
                 }`}
               >
                 <blockquote className="font-display text-2xl leading-snug md:text-3xl">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="text-sm tracking-wide text-ink/60">
+                <figcaption className="text-sm tracking-wide text-ink/75">
                   {t.author}
                 </figcaption>
               </figure>
@@ -69,8 +70,8 @@ export function Testimonials({ title }: TestimonialsProps) {
         </AnimatePresence>
       </div>
 
-      <div className="flex items-center justify-between border-t border-ink/15 pt-6">
-        <span className="text-sm tabular-nums text-ink/60">
+      <div className="flex items-center justify-between border-t border-ink/25 pt-6">
+        <span className="text-sm tabular-nums text-ink/75">
           {String(index + 1).padStart(2, "0")} /{" "}
           {String(SLIDES.length).padStart(2, "0")}
         </span>
@@ -79,7 +80,7 @@ export function Testimonials({ title }: TestimonialsProps) {
             type="button"
             aria-label="Previous testimonials"
             onClick={() => go(-1)}
-            className="flex h-12 w-12 items-center justify-center border border-ink/25 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-canvas"
+            className="flex h-12 w-12 items-center justify-center border border-ink/40 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-accent"
           >
             &larr;
           </button>
@@ -87,11 +88,12 @@ export function Testimonials({ title }: TestimonialsProps) {
             type="button"
             aria-label="Next testimonials"
             onClick={() => go(1)}
-            className="flex h-12 w-12 items-center justify-center border border-ink/25 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-canvas"
+            className="flex h-12 w-12 items-center justify-center border border-ink/40 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-accent"
           >
             &rarr;
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

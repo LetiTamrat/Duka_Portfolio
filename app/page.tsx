@@ -163,11 +163,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Testimonials ─────────────────────────────────────── */}
-      <Testimonials title="Clients say it better than we do." />
-
       {/* ── Client logos ─────────────────────────────────────── */}
-      <section className="border-t border-ink/15 py-20 md:py-28">
+      <section className="py-20 md:py-28">
         <div className="container-x mb-12">
           <TextReveal
             as="h2"
@@ -177,6 +174,9 @@ export default function HomePage() {
         </div>
         <LogoMarquee />
       </section>
+
+      {/* ── Testimonials ─────────────────────────────────────── */}
+      <Testimonials title="Clients say it better than we do." />
 
       {/* ── Final CTA ────────────────────────────────────────── */}
       <CtaSection headline="Let's help you achieve your goal." />
