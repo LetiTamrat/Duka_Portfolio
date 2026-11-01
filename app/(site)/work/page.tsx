@@ -3,32 +3,44 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
 import { SectionLabel } from "@/components/site/ui";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
 import { getProjects } from "@/lib/cms/api";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
+const PAGE = {
+  title: "Branding & Web Design Portfolio",
   description:
-    "A handful of the businesses we've helped get somewhere real. Strategy, identity, content, and websites built to last.",
+    "Selected branding, website, and content projects by Duka for businesses like Startup Garage, Dermit, and Ibex Gaming. Strategy-led work built to last.",
+  path: "/work",
 };
 
-const STATS = [
+export const metadata: Metadata = pageMetadata(PAGE);
+
+// Replace [X] with real numbers to publish a stat; placeholders are never shown.
+const STATS: { value: string; label: string }[] = [
   { value: "[X]+", label: "brands built" },
   { value: "[X]+", label: "websites shipped" },
   { value: "[X]+", label: "years with our clients" },
-] as const;
+].filter((stat) => !stat.value.includes("[X]"));
 
 export default async function WorkPage() {
   const projects = await getProjects();
 
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema("CollectionPage", { name: PAGE.title, description: PAGE.description, path: PAGE.path }),
+          breadcrumbSchema([{ name: "Work", path: PAGE.path }]),
+        ]}
+      />
       <PageHero
         variant="work"
-        eyebrow="Selected work"
+        eyebrow="Selected branding & web design work"
         lines={[
           { text: "A handful of the businesses", mark: "*" },
           { text: "we've helped get", mark: "#" },
@@ -50,19 +62,21 @@ export default async function WorkPage() {
             <p className="text-lg text-ink/65">That shows up on every page here.</p>
           </Reveal>
 
-          <Reveal delay={0.2} className="mt-16 md:mt-20">
-            <dl className="grid gap-10 border-t border-ink pt-10 sm:grid-cols-3">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="font-hero text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.05em]">
-                    {stat.value}
-                  </dd>
-                  <dd className="mt-3 font-mono text-xs uppercase text-ink/55">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          {STATS.length > 0 && (
+            <Reveal delay={0.2} className="mt-16 md:mt-20">
+              <dl className="grid gap-10 border-t border-ink pt-10 sm:grid-cols-3">
+                {STATS.map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="font-hero text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.05em]">
+                      {stat.value}
+                    </dd>
+                    <dd className="mt-3 font-mono text-xs uppercase text-ink/55">{stat.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          )}
         </div>
       </section>
 

@@ -225,6 +225,7 @@ export const project = defineType({
       type: "text",
       rows: 2,
       group: "card",
+      description: "Also opens the page's description in Google. One clear sentence works best.",
       validation: (rule) => rule.max(180),
     }),
     { ...imageWithAlt("coverImage", "Cover image"), group: ["card", "page"] },
@@ -284,7 +285,8 @@ export const project = defineType({
       title: "Page sections",
       type: "array",
       group: "page",
-      description: "Mix image rows and text sections in any order. Drag to reorder.",
+      description:
+        "Mix image rows and text sections in any order. Drag to reorder. A project appears in Google once it has Project facts or Page sections.",
       of: [mediaRow, textSection],
     }),
   ],

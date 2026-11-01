@@ -11,6 +11,7 @@ const IMG = `{
 
 const PROJECT_CARD = `
   _id,
+  _updatedAt,
   title,
   "slug": slug.current,
   "client": client->{ name, "logo": logo${IMG} },

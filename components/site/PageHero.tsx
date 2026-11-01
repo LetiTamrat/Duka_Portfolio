@@ -1,11 +1,17 @@
-"use client";
-
-import { motion } from "motion/react";
+import type { CSSProperties } from "react";
 
 import { AsciiField } from "@/components/ascii/AsciiField";
 import type { AsciiVariant } from "@/components/ascii/presets";
 import { PillLink } from "@/components/site/ui";
-import { DURATION, EASE_OUT_EXPO } from "@/lib/motion";
+import { DURATION } from "@/lib/motion";
+
+/** Timing for the CSS-only `.hero-enter` animation in globals.css. */
+const enter = (delay: number, duration: number, rise?: string) =>
+  ({
+    "--hero-delay": `${delay}s`,
+    "--hero-duration": `${duration}s`,
+    "--hero-rise": rise,
+  }) as CSSProperties;
 
 export type HeroLine = {
   text: string;
@@ -27,7 +33,9 @@ type PageHeroProps = {
 
 /**
  * Shared hero: a live ASCII field behind a stacked, tightly tracked
- * headline, with the call to action centered underneath.
+ * headline, with the call to action centered underneath. The entrance is
+ * CSS-only so the headline, usually the page's largest paint, doesn't wait
+ * for JavaScript.
  */
 export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroProps) {
   const label = lines.map((l) => l.text).join(" ");
@@ -50,56 +58,47 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroPr
       />
 
       <div className="container-x flex flex-1 flex-col items-center justify-center pb-20 pt-32 text-center">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: DURATION.slow, delay: 0.1 }}
-          className="mb-6 font-mono text-xs text-canvas/70 md:mb-8 md:text-sm"
-        >
-          ({eyebrow})
-        </motion.p>
+        {/* The eyebrow sits inside the h1 so the page's main heading names what it's about. */}
+        <h1 aria-label={`${eyebrow}. ${label}`} className="font-hero">
+          <span
+            style={enter(0.1, DURATION.slow)}
+            className="hero-enter mb-6 block font-mono text-xs tracking-normal text-canvas/70 before:content-['('] after:content-[')'] md:mb-8 md:text-sm"
+          >
+            {eyebrow}
+          </span>
 
-        <h1
-          aria-label={label}
-          className="font-hero leading-[0.98] tracking-[-0.055em]"
-          style={{ fontSize: `clamp(2.6rem, ${vw}vw, 6.5rem)` }}
-        >
-          {lines.map((line, i) => (
-            <span key={line.text} aria-hidden className="block overflow-visible">
-              <motion.span
-                className="inline-block"
-                initial={{ y: "0.45em", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: DURATION.slow, delay: 0.2 + i * 0.12, ease: EASE_OUT_EXPO }}
-              >
-                {line.text}
-                {line.mark && <span className="ml-[0.18em] font-normal">{line.mark}</span>}
-              </motion.span>
-            </span>
-          ))}
+          <span
+            className="block leading-[0.98] tracking-[-0.055em]"
+            style={{ fontSize: `clamp(2.6rem, ${vw}vw, 6.5rem)` }}
+          >
+            {lines.map((line, i) => (
+              <span key={line.text} aria-hidden className="block overflow-visible">
+                <span
+                  className="hero-enter inline-block"
+                  style={enter(0.2 + i * 0.12, DURATION.slow, "0.45em")}
+                >
+                  {line.text}
+                  {line.mark && <span className="ml-[0.18em] font-normal">{line.mark}</span>}
+                </span>
+              </span>
+            ))}
+          </span>
         </h1>
 
         {sub && (
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.base, delay: 0.6, ease: EASE_OUT_EXPO }}
-            className="mt-8 font-display text-lg text-canvas/80 md:text-xl"
+          <p
+            style={enter(0.6, DURATION.base, "12px")}
+            className="hero-enter mt-8 font-display text-lg text-canvas/80 md:text-xl"
           >
             {sub}
-          </motion.p>
+          </p>
         )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DURATION.base, delay: 0.75, ease: EASE_OUT_EXPO }}
-          className="mt-10 md:mt-12"
-        >
+        <div style={enter(0.75, DURATION.base, "12px")} className="hero-enter mt-10 md:mt-12">
           <PillLink href={cta.href} tone="light">
             {cta.label}
           </PillLink>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

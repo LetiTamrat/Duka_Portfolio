@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
 import { grotesk, inter, interTight, mono, rumelaz } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Duka | We're different, you should be too.",
-    template: "%s | Duka",
+    default: "Branding & Web Design Agency in Addis Ababa | Duka",
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Duka is a strategy-led branding and digital agency. Strategy-led. Built to last.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
 };
 
 export default function RootLayout({

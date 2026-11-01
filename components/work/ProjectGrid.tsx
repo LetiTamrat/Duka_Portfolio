@@ -10,6 +10,10 @@ import { ProjectVisual } from "./ProjectVisual";
 const ROW_LAYOUTS = ["md:grid-cols-[3fr_2fr]", "md:grid-cols-[2fr_3fr]"] as const;
 
 function ProjectTile({ project, priority }: { project: ProjectCard; priority?: boolean }) {
+  // Skip the client when the project is named after them.
+  const client = project.client?.name !== project.title ? project.client?.name : undefined;
+  const tags = [client, ...project.services].filter(Boolean);
+
   return (
     <Link href={`/work/${project.slug}`} className="group block">
       <div className="relative aspect-[4/3] overflow-hidden bg-ink/5 md:aspect-auto md:h-[30rem] lg:h-[36rem]">
@@ -30,7 +34,7 @@ function ProjectTile({ project, priority }: { project: ProjectCard; priority?: b
             </span>
           </div>
           <ul className="flex flex-wrap gap-2">
-            {[project.client?.name, ...project.services].filter(Boolean).map((tag) => (
+            {tags.map((tag) => (
               <li
                 key={tag}
                 className="rounded-full border border-canvas/70 px-3 py-1 font-display text-xs"
@@ -46,7 +50,7 @@ function ProjectTile({ project, priority }: { project: ProjectCard; priority?: b
       <div className="mt-4 md:hidden">
         <h3 className="text-2xl">{project.title}</h3>
         <p className="mt-1 font-mono text-xs uppercase text-ink/55">
-          {[project.client?.name, ...project.services].filter(Boolean).join(" · ")}
+          {tags.join(" · ")}
         </p>
       </div>
     </Link>

@@ -3,14 +3,20 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionLabel, Tag } from "@/components/site/ui";
+import { breadcrumbSchema, pageMetadata, providerRef, webPageSchema } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Services",
+const PAGE = {
+  title: "Branding, Web Design & Content Services",
   description:
-    "A brand is a business built for the years ahead. Strategy, identity, content, and digital products from one team with one point of view.",
+    "Brand strategy, logo and visual identity design, brand guidelines, content, social media, and website development from one strategy-led team in Addis Ababa.",
+  path: "/services",
 };
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const SERVICES = [
   {
@@ -107,9 +113,30 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema("WebPage", { name: PAGE.title, description: PAGE.description, path: PAGE.path }),
+          breadcrumbSchema([{ name: "Services", path: PAGE.path }]),
+          ...SERVICES.map((service) => ({
+            "@type": "Service",
+            name: service.name,
+            description: service.body,
+            url: absoluteUrl(`${PAGE.path}#${service.id}`),
+            provider: providerRef,
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: service.name,
+              itemListElement: service.items.map((item) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: item },
+              })),
+            },
+          })),
+        ]}
+      />
       <PageHero
         variant="services"
-        eyebrow="Services"
+        eyebrow="Branding, web design & content services"
         lines={[
           { text: "A brand is a business", mark: "*" },
           { text: "built for the", mark: "#" },

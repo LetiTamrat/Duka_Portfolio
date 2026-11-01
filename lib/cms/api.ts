@@ -73,9 +73,13 @@ type RawCard = Omit<ProjectCard, "cover" | "client"> & {
   client?: { name: string; logo?: RawImage } | null;
 };
 
+/** Unfilled template values such as "[Project Name]" must never reach the page. */
+const isPlaceholder = (value: string) => /^\[.*\]$/.test(value.trim());
+
 function card(raw: RawCard): ProjectCard {
   return {
     ...raw,
+    title: isPlaceholder(raw.title) ? (raw.client?.name ?? "Selected project") : raw.title,
     services: raw.services ?? [],
     summary: raw.summary ?? undefined,
     year: raw.year ?? undefined,
@@ -174,6 +178,9 @@ export async function getProject(slug: string): Promise<Project | null> {
     body: (data.body ?? []).map(block).filter((b): b is ProjectBlock => !!b),
   };
 }
+
+/** A project enters Google once it has real case-study content, not just a one-liner. */
+export const isCaseStudyReady = (project: Project) => project.details.length > 0 || project.body.length > 0;
 
 export async function getProjectSlugs(): Promise<string[]> {
   const data = await sanityFetch<string[]>(PROJECT_SLUGS_QUERY, ["project"]);

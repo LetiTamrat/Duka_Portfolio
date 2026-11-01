@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { RichText } from "@/components/site/RichText";
 import { Arrow, ArrowUpRight } from "@/components/site/ui";
 import { LoopVideo, MediaRow } from "@/components/work/MediaRow";
 import { ProjectVisual } from "@/components/work/ProjectVisual";
-import { getProject, getProjects, getProjectSlugs } from "@/lib/cms/api";
-import type { ProjectBlock, ProjectCard } from "@/lib/cms/types";
+import { getProject, getProjects, getProjectSlugs, isCaseStudyReady } from "@/lib/cms/api";
+import type { Project, ProjectBlock, ProjectCard } from "@/lib/cms/types";
+import { breadcrumbSchema, pageMetadata, providerRef } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 // New projects published in the CMS render on first visit, then get cached.
 export const dynamicParams = true;
@@ -23,12 +26,33 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
   const { slug } = await props.params;
   const project = await getProject(slug);
   if (!project) return {};
-  return {
-    title: project.headline ?? (project.client ? `${project.title} — ${project.client.name}` : project.title),
-    description: project.summary,
-    openGraph: project.cover ? { images: [{ url: project.cover.src }] } : undefined,
-  };
+  return pageMetadata({
+    title: projectTitle(project),
+    description: projectDescription(project),
+    path: `/work/${project.slug}`,
+    image: project.cover && { url: shareImage(project.cover.src), alt: project.cover.alt ?? project.title },
+    // Placeholder pages stay out of search until the case study is written.
+    noindex: !isCaseStudyReady(project),
+  });
 }
+
+/** The client's name, unless the project title already says it. */
+const distinctClient = (project: ProjectCard) =>
+  project.client?.name !== project.title ? project.client?.name : undefined;
+
+function projectTitle(project: Project) {
+  if (project.headline) return project.headline;
+  return [project.title, distinctClient(project), project.services[0]].filter(Boolean).join(": ");
+}
+
+function projectDescription(project: Project) {
+  const work = project.services.join(", ") || "Branding and web design";
+  const context = `${work} for ${project.client?.name ?? project.title} by Duka, a strategy-led branding and web design agency.`;
+  return project.summary ? `${project.summary} ${context}` : context;
+}
+
+/** Sanity CDN crop at the size social networks expect. */
+const shareImage = (src: string) => `${src}?w=1200&h=630&fit=crop&auto=format`;
 
 /** Wide media container: slightly wider than the text column, like the reference. */
 const MEDIA_WRAP = "mx-auto w-full max-w-[90rem] px-4 md:px-8";
@@ -68,7 +92,9 @@ function SiblingLink({ project, dir }: { project: ProjectCard; dir: "prev" | "ne
       <span className="font-hero text-[clamp(1.6rem,3.4vw,3rem)] leading-none tracking-[-0.05em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
         {project.title}
       </span>
-      {project.client && <span className="font-mono text-xs uppercase text-ink/50">{project.client.name}</span>}
+      {distinctClient(project) && (
+        <span className="font-mono text-xs uppercase text-ink/50">{project.client?.name}</span>
+      )}
     </Link>
   );
 }
@@ -82,10 +108,32 @@ export default async function ProjectPage(props: PageProps<"/work/[slug]">) {
   const hasSiblings = index !== -1 && all.length > 1;
   const prev = hasSiblings ? all[(index - 1 + all.length) % all.length] : null;
   const next = hasSiblings ? all[(index + 1) % all.length] : null;
-  const tags = [project.client?.name, ...project.services].filter((t): t is string => !!t);
+  const client = distinctClient(project);
+  const tags = [client, ...project.services].filter((t): t is string => !!t);
 
   return (
     <>
+      <JsonLd
+        graph={[
+          {
+            "@type": "CreativeWork",
+            "@id": `${absoluteUrl(`/work/${project.slug}`)}#project`,
+            name: project.headline ?? project.title,
+            description: projectDescription(project),
+            url: absoluteUrl(`/work/${project.slug}`),
+            image: project.cover?.src,
+            creator: providerRef,
+            dateCreated: project.year && /^\d{4}$/.test(project.year) ? project.year : undefined,
+            dateModified: project._updatedAt,
+            keywords: project.services.join(", ") || undefined,
+            sourceOrganization: project.client && { "@type": "Organization", name: project.client.name },
+          },
+          breadcrumbSchema([
+            { name: "Work", path: "/work" },
+            { name: project.title, path: `/work/${project.slug}` },
+          ]),
+        ]}
+      />
       {/* ── Headline + facts + tags ──────────────────────────── */}
       <section className="container-x pb-14 pt-32 md:pb-20 md:pt-40">
         <Link
@@ -100,9 +148,9 @@ export default async function ProjectPage(props: PageProps<"/work/[slug]">) {
           <h1 className="max-w-4xl text-[clamp(2.25rem,4.6vw,4rem)] leading-[1.1]">
             {project.headline ?? project.title}
           </h1>
-          {(project.client || project.year) && (
+          {(client || project.year) && (
             <p className="mt-4 font-mono text-sm text-ink/55">
-              ({[project.client?.name, project.year].filter(Boolean).join(" · ")})
+              ({[client, project.year].filter(Boolean).join(" · ")})
             </p>
           )}
         </Reveal>

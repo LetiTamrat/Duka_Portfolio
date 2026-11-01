@@ -1,7 +1,8 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useActionState } from "react";
 
+import { type ContactField, type ContactFormState, sendContactMessage } from "@/app/actions/contact";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Arrow, SectionLabel } from "@/components/site/ui";
@@ -17,19 +18,32 @@ const FIELD_CLASSES =
 
 const LABEL_CLASSES = "font-mono text-xs uppercase text-ink/55";
 
+const ERROR_CLASSES = "font-display text-sm text-[#b42318]";
+
+const INITIAL_STATE: ContactFormState = { status: "idle" };
+
 function Field({
   id,
+  name,
   label,
+  state,
   required,
   type = "text",
+  inputMode,
   autoComplete,
+  maxLength,
 }: {
   id: string;
+  name: ContactField;
   label: string;
+  state: ContactFormState;
   required?: boolean;
   type?: string;
+  inputMode?: "url";
   autoComplete?: string;
+  maxLength: number;
 }) {
+  const error = state.errors?.[name];
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className={LABEL_CLASSES}>
@@ -38,24 +52,32 @@ function Field({
       </label>
       <input
         id={id}
-        name={id}
+        name={name}
         type={type}
+        inputMode={inputMode}
         required={required}
         autoComplete={autoComplete}
+        maxLength={maxLength}
+        defaultValue={state.values?.[name]}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={FIELD_CLASSES}
       />
+      {error && (
+        <p id={`${id}-error`} className={ERROR_CLASSES}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
 /**
  * Shared pre-footer contact block: a headline that changes per page,
- * one identical form. Visual only for now — submission wiring comes later.
+ * one identical form that emails the team through sendContactMessage.
  */
 export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-  };
+  const [state, formAction, pending] = useActionState(sendContactMessage, INITIAL_STATE);
 
   return (
     <section id={id} className="bg-paper">
@@ -77,37 +99,71 @@ export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
           </Reveal>
 
           <Reveal delay={0.2} className="mt-16">
-            <form onSubmit={handleSubmit} aria-label="Contact form" className="flex flex-col gap-10">
-              <div className="grid gap-10 sm:grid-cols-2">
-                <Field id={`${id}-name`} label="Your name" required autoComplete="name" />
-                <Field id={`${id}-email`} label="Your email" required type="email" autoComplete="email" />
-                <Field id={`${id}-company`} label="Company name" autoComplete="organization" />
-                <Field id={`${id}-phone`} label="Phone number" type="tel" autoComplete="tel" />
+            {state.status === "success" ? (
+              <div role="status" className="border-t border-ink/25 pt-8">
+                <p className="font-hero text-[clamp(1.75rem,3vw,2.5rem)] leading-tight tracking-[-0.04em]">
+                  Message sent.
+                </p>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/65">
+                  Thanks for reaching out. We&rsquo;ll reply by email soon.
+                </p>
               </div>
+            ) : (
+              <form action={formAction} aria-label="Contact form" className="flex flex-col gap-10">
+                {/* Honeypot: invisible to people, tempting to bots. */}
+                <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor={`${id}-fax`}>Leave this empty</label>
+                  <input id={`${id}-fax`} name="fax" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
 
-              <Field id={`${id}-website`} label="Website" type="url" />
+                <div className="grid gap-10 sm:grid-cols-2">
+                  <Field id={`${id}-name`} name="name" label="Your name" state={state} required autoComplete="name" maxLength={120} />
+                  <Field id={`${id}-email`} name="email" label="Your email" state={state} required type="email" autoComplete="email" maxLength={254} />
+                  <Field id={`${id}-company`} name="company" label="Company name" state={state} autoComplete="organization" maxLength={160} />
+                  <Field id={`${id}-phone`} name="phone" label="Phone number" state={state} type="tel" autoComplete="tel" maxLength={40} />
+                </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor={`${id}-message`} className={LABEL_CLASSES}>
-                  Message<span className="text-accent"> *</span>
-                </label>
-                <textarea
-                  id={`${id}-message`}
-                  name="message"
-                  rows={3}
-                  required
-                  className={`${FIELD_CLASSES} resize-none`}
-                />
-              </div>
+                {/* Text, not type="url": browsers would reject "duka.agency" without https://. */}
+                <Field id={`${id}-website`} name="website" label="Website" state={state} inputMode="url" autoComplete="url" maxLength={300} />
 
-              <button
-                type="submit"
-                className="group inline-flex items-center gap-2.5 self-start rounded-full bg-ink px-6 py-3.5 font-display text-sm uppercase tracking-wide text-canvas transition-colors duration-300 hover:bg-accent hover:text-ink"
-              >
-                Send message
-                <Arrow className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-              </button>
-            </form>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${id}-message`} className={LABEL_CLASSES}>
+                    Message<span className="text-accent"> *</span>
+                  </label>
+                  <textarea
+                    id={`${id}-message`}
+                    name="message"
+                    rows={3}
+                    required
+                    maxLength={5000}
+                    defaultValue={state.values?.message}
+                    aria-invalid={state.errors?.message ? true : undefined}
+                    aria-describedby={state.errors?.message ? `${id}-message-error` : undefined}
+                    className={`${FIELD_CLASSES} resize-none`}
+                  />
+                  {state.errors?.message && (
+                    <p id={`${id}-message-error`} className={ERROR_CLASSES}>
+                      {state.errors.message}
+                    </p>
+                  )}
+                </div>
+
+                {state.message && (
+                  <p role="alert" className={ERROR_CLASSES}>
+                    {state.message}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="group inline-flex items-center gap-2.5 self-start rounded-full bg-ink px-6 py-3.5 font-display text-sm uppercase tracking-wide text-canvas transition-colors duration-300 hover:bg-accent hover:text-ink disabled:cursor-wait disabled:opacity-60"
+                >
+                  {pending ? "Sending…" : "Send message"}
+                  <Arrow className="transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
+                </button>
+              </form>
+            )}
           </Reveal>
         </div>
       </div>

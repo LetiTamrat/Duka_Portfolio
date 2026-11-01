@@ -14,6 +14,8 @@ type ParallaxFloatProps = {
   /** Intrinsic image size for next/image. */
   width: number;
   height: number;
+  /** next/image `sizes` hint; keep it in step with the width classes. */
+  sizes: string;
   /** Wrapper positioning/sizing classes. */
   className?: string;
   /** Vertical travel (px) across the element's scroll journey. */
@@ -30,6 +32,7 @@ export function ParallaxFloat({
   src,
   width,
   height,
+  sizes,
   className,
   drift = -80,
   rotate = 0,
@@ -50,7 +53,7 @@ export function ParallaxFloat({
       style={reduce ? undefined : { y, rotate: r }}
       className={`pointer-events-none ${className ?? ""}`}
     >
-      <Image src={src} alt="" width={width} height={height} className="h-auto w-full" />
+      <Image src={src} alt="" width={width} height={height} sizes={sizes} className="h-auto w-full" />
     </motion.div>
   );
 }

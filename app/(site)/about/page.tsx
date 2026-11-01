@@ -4,25 +4,41 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionLabel } from "@/components/site/ui";
 import { getTeam } from "@/lib/cms/api";
+import { ORGANIZATION_ID, breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+const PAGE = {
+  title: "About Our Branding & Web Design Team",
   description:
-    "We're here to help you win for years. Duka is a strategy-led branding and digital agency.",
+    "Meet the team behind Duka: creative thinkers, problem solvers, and brand builders in Addis Ababa helping businesses grow with strategy-led branding and design.",
+  path: "/about",
 };
 
+export const metadata: Metadata = pageMetadata(PAGE);
 
 export default async function AboutPage() {
   const team = await getTeam();
 
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema("AboutPage", { name: PAGE.title, description: PAGE.description, path: PAGE.path }),
+          breadcrumbSchema([{ name: "About", path: PAGE.path }]),
+          ...team.map((member) => ({
+            "@type": "Person",
+            name: member.name,
+            jobTitle: member.role.trim(),
+            worksFor: { "@id": ORGANIZATION_ID },
+          })),
+        ]}
+      />
       <PageHero
         variant="about"
-        eyebrow="About us"
+        eyebrow="About Duka"
         lines={[
           { text: "We're here to help", mark: "*" },
           { text: "you win for years.", mark: "#" },
@@ -71,7 +87,7 @@ export default async function AboutPage() {
                     {member.photo && (
                       <Image
                         src={member.photo.src}
-                        alt={member.photo.alt || member.name}
+                        alt={member.photo.alt || `${member.name}, ${member.role.trim()}`}
                         fill
                         sizes="(min-width: 768px) 25vw, 50vw"
                         className="object-cover grayscale transition-[filter,transform] duration-700 ease-out-expo group-hover:scale-[1.03] group-hover:grayscale-0"

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +11,17 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { Arrow, PillLink, SectionLabel, Tag } from "@/components/site/ui";
 import { ProjectList } from "@/components/work/ProjectList";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
+import { pageMetadata } from "@/lib/seo";
+import { SITE_DESCRIPTION } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Branding & Web Design Agency in Addis Ababa",
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
+  title: { absolute: "Branding & Web Design Agency in Addis Ababa | Duka" },
+};
 
 const CAPABILITIES = [
   {
@@ -52,7 +64,7 @@ export default async function HomePage() {
       <PageHero
         variant="home"
         tall
-        eyebrow="Duka Creative Studio"
+        eyebrow="Duka Creative Studio · Branding & web design in Addis Ababa"
         lines={[
           { text: "We're different,", mark: "*" },
           { text: "you should be too.", mark: "™" },

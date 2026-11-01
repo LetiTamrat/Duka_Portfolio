@@ -104,6 +104,24 @@
     }
   }
 
+  /* Hero entrance: pure CSS so the headline paints before JavaScript loads */
+  .hero-enter {
+    animation: hero-enter var(--hero-duration) var(--ease-out-expo) var(--hero-delay) both;
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--hero-rise, 0));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-enter {
+      animation: none;
+    }
+  }
+
   /* Link underline: slides in from left on hover */
   .link-slide {
     position: relative;

@@ -55,7 +55,9 @@ export function ProjectList({ projects }: { projects: ProjectCard[] }) {
                   {project.title}
                 </h3>
                 <div className="flex flex-wrap gap-2 md:gap-3">
-                  {project.client && <Tag tone="accent">{project.client.name}</Tag>}
+                  {project.client && project.client.name !== project.title && (
+                    <Tag tone="accent">{project.client.name}</Tag>
+                  )}
                   {project.services.map((tag) => (
                     <Tag key={tag}>{tag}</Tag>
                   ))}

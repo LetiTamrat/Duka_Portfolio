@@ -39,7 +39,7 @@ export const FALLBACK_TEAM: TeamMember[] = [
   photo: { src: `/team/${m.file}.png`, width: 1080, height: 1440, alt: m.name },
 }));
 
-// [Project Name] placeholders — real case-study names pending from Duka.
+// Named after the client until real case-study names arrive from Duka.
 const PROJECT_SEED = [
   {
     client: "Startup Garage",
@@ -75,7 +75,7 @@ const PROJECT_SEED = [
 
 export const FALLBACK_PROJECTS: Project[] = PROJECT_SEED.map((p) => ({
   _id: `project-${slugify(p.client)}`,
-  title: "[Project Name]",
+  title: p.client,
   slug: slugify(p.client),
   client: clientNamed(p.client),
   services: [...p.services],

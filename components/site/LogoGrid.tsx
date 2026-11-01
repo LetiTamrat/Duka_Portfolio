@@ -19,6 +19,7 @@ export function LogoGrid({ clients }: { clients: Client[] }) {
               alt={client.logo.alt || client.name}
               width={Math.round((client.logo.width / client.logo.height) * IMG_HEIGHT)}
               height={IMG_HEIGHT}
+              sizes="(min-width: 1024px) 140px, (min-width: 640px) 20vw, 30vw"
               className="max-h-full max-w-full object-contain opacity-80 grayscale transition-[opacity,filter] duration-500 hover:opacity-100 hover:grayscale-0"
             />
           </li>

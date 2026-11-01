@@ -96,7 +96,7 @@ async function run() {
     await client.createIfNotExists({
       _id: `project-${slug}`,
       _type: "project",
-      title: "[Project Name]",
+      title: clientName,
       slug: { _type: "slug", current: slug },
       client: { _type: "reference", _ref: `client-${slug}` },
       services,

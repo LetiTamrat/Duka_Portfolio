@@ -117,6 +117,7 @@ export async function Footer() {
         src="/graphics/3d.png"
         width={2633}
         height={2722}
+        sizes="(min-width: 768px) 288px, (min-width: 640px) 208px, 160px"
         drift={-50}
         rotate={10}
         className="absolute -bottom-24 -right-16 z-0 w-40 opacity-90 sm:w-52 md:-bottom-28 md:-right-20 md:w-72"

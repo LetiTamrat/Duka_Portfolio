@@ -46,5 +46,7 @@ export const rumelaz = localFont({
     },
   ],
   display: "swap",
+  // Only used for occasional emphasis, so it shouldn't compete with the hero font.
+  preload: false,
   variable: "--font-rumelaz",
 });

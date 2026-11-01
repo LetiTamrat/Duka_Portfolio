@@ -3,14 +3,19 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { PillLink, SectionLabel, Tag } from "@/components/site/ui";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How We Work",
+const PAGE = {
+  title: "Our Branding & Web Design Process",
   description:
-    "Every project is different. The goal stays the same. Eight steps from a first conversation to a system you can run your business on.",
+    "How Duka works: eight steps from discovery and research to direction, delivery, and ongoing support, whether you need a brand, a website, or a content system.",
+  path: "/how-we-work",
 };
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const STEPS = [
   {
@@ -66,9 +71,15 @@ const STEPS = [
 export default function HowWeWorkPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema("WebPage", { name: PAGE.title, description: PAGE.description, path: PAGE.path }),
+          breadcrumbSchema([{ name: "How We Work", path: PAGE.path }]),
+        ]}
+      />
       <PageHero
         variant="how-we-work"
-        eyebrow="How we work"
+        eyebrow="How we work: our branding & web design process"
         lines={[
           { text: "Every project", mark: "*" },
           { text: "is different.", mark: "#" },

@@ -3,14 +3,20 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { ArrowUpRight, SectionLabel } from "@/components/site/ui";
 import { getContact, telHref } from "@/lib/cms/api";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Every project starts with a conversation. This is where you start it.",
+const PAGE = {
+  title: "Contact Us About a Branding or Website Project",
+  description:
+    "Every project starts with a conversation. Call, message, or email Duka to talk about your brand, website, or content, and reach the people doing the work.",
+  path: "/contact",
 };
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const ROW = "grid gap-3 border-b border-ink py-7 md:grid-cols-[10rem_1fr] md:gap-8 md:py-9";
 const ROW_LABEL = "font-mono text-xs uppercase text-ink/55 md:pt-3";
@@ -22,9 +28,15 @@ export default async function ContactPage() {
 
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageSchema("ContactPage", { name: PAGE.title, description: PAGE.description, path: PAGE.path }),
+          breadcrumbSchema([{ name: "Contact", path: PAGE.path }]),
+        ]}
+      />
       <PageHero
         variant="contact"
-        eyebrow="Contact"
+        eyebrow="Contact Duka"
         lines={[
           { text: "Every project starts", mark: "*" },
           { text: "with a conversation.", mark: "#" },

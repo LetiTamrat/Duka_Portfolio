@@ -41,6 +41,7 @@ export type ProjectCard = {
   services: string[];
   summary?: string;
   cover?: CmsImage;
+  _updatedAt?: string;
 };
 
 export type MediaItem =
