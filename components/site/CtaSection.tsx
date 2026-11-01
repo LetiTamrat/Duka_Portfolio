@@ -135,7 +135,7 @@ export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
                     name="message"
                     rows={3}
                     required
-                    maxLength={5000}
+                    maxLength={3000}
                     defaultValue={state.values?.message}
                     aria-invalid={state.errors?.message ? true : undefined}
                     aria-describedby={state.errors?.message ? `${id}-message-error` : undefined}

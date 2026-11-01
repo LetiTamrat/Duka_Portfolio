@@ -19,7 +19,8 @@ const MAX_LENGTH: Record<ContactField, number> = {
   company: 160,
   phone: 40,
   website: 300,
-  message: 5000,
+  // All fields together must fit Telegram's 4,096-character message limit.
+  message: 3000,
 };
 
 /** Resend's shared sender works without a verified domain. Set CONTACT_FROM_EMAIL once duka.agency is verified. */
@@ -28,12 +29,68 @@ const DEFAULT_FROM = "Duka Website <onboarding@resend.dev>";
 const readField = (form: FormData, field: ContactField) =>
   String(form.get(field) ?? "").trim().slice(0, MAX_LENGTH[field]);
 
-/** Sends a message from the shared contact form to the address set in the CMS. */
+async function sendEmail(inbox: string, replyTo: string, subject: string, text: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("[contact] RESEND_API_KEY is not set, so the email was not sent.");
+    return false;
+  }
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+        to: [inbox],
+        reply_to: replyTo,
+        subject,
+        text,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) console.error(`[contact] Resend rejected the email: ${response.status} ${await response.text()}`);
+    return response.ok;
+  } catch (error) {
+    console.error("[contact] Could not reach Resend.", error);
+    return false;
+  }
+}
+
+async function sendTelegram(text: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
+    console.error("[contact] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set, so Telegram was skipped.");
+    return false;
+  }
+
+  try {
+    // Plain text with no parse_mode, so visitors' symbols can't break the formatting.
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text, link_preview_options: { is_disabled: true } }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) console.error(`[contact] Telegram rejected the message: ${response.status} ${await response.text()}`);
+    return response.ok;
+  } catch (error) {
+    // Name only: the request URL contains the bot token, so never log the full error.
+    console.error(`[contact] Could not reach Telegram: ${error instanceof Error ? error.name : "unknown error"}`);
+    return false;
+  }
+}
+
+/**
+ * Sends a form message to Telegram and to the email address set in the CMS.
+ * Either one arriving counts as delivered, so one outage can't lose a lead.
+ */
 export async function sendContactMessage(
   _previous: ContactFormState,
   form: FormData,
 ): Promise<ContactFormState> {
-  // Hidden from people; bots that fill every field get a success and no email.
+  // Hidden from people; bots that fill every field get a success and nothing is sent.
   if (form.get("fax")) return { status: "success" };
 
   const values = {
@@ -52,17 +109,6 @@ export async function sendContactMessage(
   if (Object.keys(errors).length > 0) return { status: "error", values, errors };
 
   const { email: inbox } = await getContact();
-  const failure: ContactFormState = {
-    status: "error",
-    values,
-    message: `We couldn't send your message. Please email us at ${inbox}.`,
-  };
-
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("[contact] RESEND_API_KEY is not set, so the message was not sent.");
-    return failure;
-  }
 
   const details = [
     `Name: ${values.name}`,
@@ -71,28 +117,20 @@ export async function sendContactMessage(
     values.phone && `Phone: ${values.phone}`,
     values.website && `Website: ${values.website}`,
   ].filter(Boolean);
+  const body = `${details.join("\n")}\n\n${values.message}`;
+  const subject = `New website enquiry from ${values.name}`;
 
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
-        to: [inbox],
-        reply_to: values.email,
-        subject: `New website enquiry from ${values.name}`,
-        text: `${details.join("\n")}\n\n${values.message}`,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
+  const delivered = await Promise.all([
+    sendTelegram(`${subject}\n\n${body}`),
+    sendEmail(inbox, values.email, subject, body),
+  ]);
 
-    if (!response.ok) {
-      console.error(`[contact] Resend rejected the message: ${response.status} ${await response.text()}`);
-      return failure;
-    }
-  } catch (error) {
-    console.error("[contact] Could not reach Resend.", error);
-    return failure;
+  if (!delivered.includes(true)) {
+    return {
+      status: "error",
+      values,
+      message: `We couldn't send your message. Please email us at ${inbox}.`,
+    };
   }
 
   return { status: "success" };
