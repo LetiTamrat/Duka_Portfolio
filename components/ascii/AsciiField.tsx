@@ -7,7 +7,7 @@ import { ASCII_PRESETS, type AsciiVariant } from "./presets";
 /** Glyph ramp, darkest → brightest. Index 0 is never drawn. */
 const RAMP = [" ", ".", "-", "+", "^", "*", "$", "#", "@"] as const;
 
-const MARK_SRC = "/graphics/asterisk-mark.webp";
+const MARK_SRC = "/graphics/asterisk-sm.png";
 const BG = "#0a0908";
 const FPS = 30;
 
