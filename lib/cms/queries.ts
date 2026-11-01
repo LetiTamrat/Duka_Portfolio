@@ -22,7 +22,7 @@ const PROJECT_CARD = `
 
 export const HOME_QUERY = defineQuery(`*[_type == "homePage" && _id == "homePage"][0]{
   highlightsHeading,
-  "highlights": highlightedProjects[]->{ ${PROJECT_CARD} }[defined(slug)],
+  "highlights": highlightedProjects[defined(@->slug.current)]->{ ${PROJECT_CARD} },
   aboutHeading,
   aboutBody
 }`);

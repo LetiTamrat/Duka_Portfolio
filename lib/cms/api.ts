@@ -95,7 +95,7 @@ export async function getHome(): Promise<HomeContent> {
   if (!data) return FALLBACK_HOME;
   return {
     highlightsHeading: text(data.highlightsHeading, FALLBACK_HOME.highlightsHeading),
-    highlights: (data.highlights ?? []).map(card),
+    highlights: (data.highlights ?? []).filter((p): p is RawCard => !!p?.slug).map(card),
     aboutHeading: text(data.aboutHeading, FALLBACK_HOME.aboutHeading),
     aboutBody: text(data.aboutBody, FALLBACK_HOME.aboutBody),
   };
@@ -103,7 +103,7 @@ export async function getHome(): Promise<HomeContent> {
 
 export async function getProjects(): Promise<ProjectCard[]> {
   const data = await sanityFetch<RawCard[]>(PROJECTS_QUERY, ["project", "client"]);
-  return data ? data.map(card) : FALLBACK_PROJECTS;
+  return data ? data.filter((p) => !!p?.slug).map(card) : FALLBACK_PROJECTS;
 }
 
 export async function getProject(slug: string): Promise<Project | null> {
