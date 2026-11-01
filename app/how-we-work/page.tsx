@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { PageHero } from "@/components/site/PageHero";
+import { PillLink, SectionLabel, Stripes, Tag } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "How We Work",
@@ -65,84 +66,82 @@ const STEPS = [
 export default function HowWeWorkPage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="container-x flex min-h-[70svh] flex-col items-center justify-center py-24 text-center md:py-36">
-        <TextReveal
-          as="h1"
-          text="Every project is different. The goal stays the same."
-          className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)]"
-        />
+      <PageHero
+        variant="how-we-work"
+        eyebrow="How we work"
+        lines={[
+          { text: "Every project", mark: "*" },
+          { text: "is different.", mark: "#" },
+          { text: "The goal stays the same.", mark: "™" },
+        ]}
+        cta={{ label: "See our work", href: "/work" }}
+      />
 
-        <Reveal delay={0.25} className="mt-10">
-          <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-ink/70">
-            A brand, a website, or a content system. The goal is the same:
-            your business, moving forward. Here&rsquo;s how we get from first
-            conversation to finished work.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.4} className="mt-10">
-          <Link
-            href="/work"
-            className="border border-ink px-8 py-4 text-sm text-ink transition-[background-color,color] duration-500 ease-out-expo hover:bg-ink hover:text-canvas"
-          >
-            See our work.
-          </Link>
-        </Reveal>
-      </section>
-
-      {/* ── The process ──────────────────────────────────────── */}
-      <section className="container-x border-t border-ink/15 py-24 md:py-36">
-        <div className="flex flex-col gap-24 md:gap-36">
-          {STEPS.map((step, i) => (
-            <Reveal key={step.index} y={36}>
-              <article
-                className={`grid max-w-3xl gap-5 ${
-                  i % 2 === 1 ? "md:ml-auto" : ""
-                }`}
-              >
-                <div className="flex items-baseline gap-5">
-                  <span className="font-display text-5xl italic text-accent md:text-6xl">
-                    {step.index}
-                  </span>
-                  <p className="text-xs uppercase tracking-[0.2em] text-ink/60">
-                    {step.title}
-                  </p>
-                </div>
-                <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)]">
-                  {step.headline}
-                </h2>
-                <p className="text-base leading-relaxed text-ink/70 md:text-lg">
-                  {step.body}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Why work with us ─────────────────────────────────── */}
-      <section className="bg-ink text-canvas">
-        <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:py-40">
+      {/* ── Intro ────────────────────────────────────────────── */}
+      <section className="container-x studio-grid py-24 md:py-36">
+        <SectionLabel>The process</SectionLabel>
+        <div>
           <TextReveal
             as="h2"
-            text="Built around your business."
-            className="text-[clamp(2.25rem,5vw,4rem)] md:col-span-5"
+            text="A brand, a website, or a content system. The goal is the same: your business, moving forward."
+            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
           />
-          <Reveal delay={0.2} className="md:col-span-6 md:col-start-7">
-            <p className="text-lg leading-relaxed text-canvas/75 md:text-xl">
-              We start with strategy, so every decision has a reason. We work
-              across brand, web, and content, whatever your business needs.
-              And we stay on after launch, because{" "}
-              <em className="text-accent">
-                real growth continues well beyond it.
-              </em>
+          <Reveal delay={0.15} className="mt-6">
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+              Here&rsquo;s how we get from first conversation to finished work.
             </p>
           </Reveal>
+
+          {/* ── Steps ─────────────────────────────────────────── */}
+          <ol className="mt-16 border-t border-ink md:mt-24">
+            {STEPS.map((step) => (
+              <li key={step.index} className="border-b border-ink">
+                <Reveal y={20} className="grid gap-4 py-10 md:grid-cols-[5rem_1fr] md:gap-8 md:py-14">
+                  <span className="font-hero text-4xl tracking-[-0.05em] text-ink/30 md:text-5xl">
+                    {step.index}
+                  </span>
+                  <div>
+                    <Tag>{step.title}</Tag>
+                    <h3 className="mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)]">{step.headline}</h3>
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/65 md:text-lg">
+                      {step.body}
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* ── Closing CTA ──────────────────────────────────────── */}
+      <Stripes />
+
+      {/* ── Why work with us ─────────────────────────────────── */}
+      <section data-theme="dark" className="mt-24 bg-ink text-canvas md:mt-36">
+        <div className="container-x studio-grid py-24 md:py-36">
+          <div>
+            <PillLink href="/services" tone="light">
+              Our services
+            </PillLink>
+          </div>
+          <div>
+            <TextReveal
+              as="h2"
+              text="Built around your business."
+              className="text-[clamp(2rem,3.4vw,2.75rem)]"
+            />
+            <Reveal delay={0.15} className="mt-8">
+              <p className="max-w-2xl text-lg leading-relaxed text-canvas/70">
+                We start with strategy, so every decision has a reason. We work
+                across brand, web, and content, whatever your business needs.
+                And we stay on after launch, because{" "}
+                <em className="text-accent">real growth continues well beyond it.</em>
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <CtaSection headline="Ready to start? Tell us about your project." />
     </>
   );

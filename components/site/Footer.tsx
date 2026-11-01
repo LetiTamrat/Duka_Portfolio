@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ParallaxFloat } from "@/components/motion/ParallaxFloat";
+import { ArrowUpRight, PillLink } from "@/components/site/ui";
 
 const NAVIGATE = [
   { label: "Home", href: "/" },
@@ -11,149 +12,120 @@ const NAVIGATE = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+const SERVICES = [
+  { label: "Strategy & brand identity", href: "/services#strategy-brand-identity" },
+  { label: "Brand guidelines & systems", href: "/services#brand-guidelines-systems" },
+  { label: "Content creation & social media", href: "/services#content-creation-social-media" },
+  { label: "Website development", href: "/services#website-development" },
+  { label: "Ongoing brand support", href: "/services#ongoing-brand-support" },
+] as const;
+
 const CONTACT = [
+  { label: "duka.creativess@gmail.com", href: "mailto:duka.creativess@gmail.com" },
   { label: "+251 905 093 496", href: "tel:+251905093496" },
   { label: "+251 943 195 220", href: "tel:+251943195220" },
-  { label: "duka.creativess@gmail.com", href: "mailto:duka.creativess@gmail.com" },
 ] as const;
 
 // TODO: real profile URLs pending from Duka — copy doc lists these as
 // "[Telegram icon link] [Instagram icon link]" placeholders.
-const SOCIALS = {
-  telegram: "#",
-  instagram: "#",
-} as const;
+const SOCIALS = [
+  { label: "Telegram", href: "#" },
+  { label: "Instagram", href: "#" },
+] as const;
 
-function TelegramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden
-    >
-      <path d="M21.5 4.5 2.9 11.7c-.8.3-.8 1.4.1 1.6l4.7 1.5 1.8 5.6c.2.8 1.2 1 1.8.4l2.6-2.5 4.9 3.6c.6.4 1.5.1 1.6-.7l3-15.3c.2-.9-.7-1.6-1.9-1.4Z" />
-      <path d="m9.5 14.8 8.7-8.2" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+const LINK = "link-slide text-canvas/70 transition-colors duration-300 hover:text-canvas";
 
 export function Footer() {
   return (
-    <footer className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-accent text-ink">
-      {/* Band 1 — oversized brand line */}
-      <div className="container-x relative z-10 pb-10 pt-16 md:pb-24 md:pt-36">
-        <p className="font-display max-w-6xl text-[clamp(1.9rem,8vw,7rem)] leading-[1.05] tracking-tight">
-          We&rsquo;re <em>different</em>, you should be
-          too.
-        </p>
-      </div>
+    <footer data-theme="dark" className="relative overflow-hidden bg-ink text-canvas">
+      <div className="container-x relative z-10 pb-10 pt-24 md:pt-32">
+        {/* Band 1 — brand line + CTA */}
+        <div className="studio-grid">
+          <div>
+            <PillLink href="/contact" tone="light">
+              Contact
+            </PillLink>
+          </div>
+          <p className="max-w-4xl font-hero text-[clamp(2.4rem,6vw,5.5rem)] leading-[1] tracking-[-0.05em]">
+            We&rsquo;re <em className="text-accent">different</em>,<br />
+            you should be too.
+          </p>
+        </div>
 
-      {/* Band 2 — link + contact grid */}
-      <div className="container-x relative z-10 grid grid-cols-2 gap-8 pb-12 md:grid-cols-3 md:gap-12 md:pb-20">
-        <nav aria-label="Footer">
-          <h2 className="font-display mb-4 text-lg md:mb-6">Navigate</h2>
-          <ul className="flex flex-col gap-2 md:gap-3">
-            {NAVIGATE.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="link-slide text-sm text-ink/70 transition-colors duration-300 hover:text-ink"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* Band 2 — contact / navigate / services */}
+        <div className="studio-grid mt-20 md:mt-28">
+          <div aria-hidden className="hidden lg:block" />
+          <div className="grid gap-12 text-[15px] sm:grid-cols-2 md:grid-cols-3">
+            <div>
+              <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Contact)</h2>
+              <ul className="flex flex-col gap-2.5">
+                {CONTACT.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={`${LINK} break-all font-display`}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-        <div>
-          <h2 className="font-display mb-4 text-lg md:mb-6">Contact us</h2>
-          <ul className="flex flex-col gap-2 md:gap-3">
-            {CONTACT.map((item) => (
-              <li key={item.href}>
+            <nav aria-label="Footer">
+              <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Navigate)</h2>
+              <ul className="flex flex-col gap-2.5">
+                {NAVIGATE.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={`${LINK} font-display`}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Services)</h2>
+              <ul className="flex flex-col gap-2.5">
+                {SERVICES.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={`${LINK} font-display`}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Band 3 — legal + socials */}
+        <div className="mt-20 flex flex-col gap-4 border-t border-canvas/15 pt-6 font-mono text-xs text-canvas/55 sm:flex-row sm:items-center sm:justify-between md:mt-28">
+          <p>&copy; 2026 Duka. All rights reserved.</p>
+          <ul className="flex gap-6">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
                 <a
-                  href={item.href}
-                  className={`link-slide text-ink/70 transition-colors duration-300 hover:text-ink ${
-                    item.label.includes("@")
-                      ? "text-[13px] tracking-tight md:text-sm md:tracking-normal"
-                      : "text-sm"
-                  }`}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent"
                 >
-                  {item.label}
+                  {s.label}
+                  <ArrowUpRight />
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <div>
-          <h2 className="font-display mb-4 text-lg md:mb-6">Follow</h2>
-          <ul className="flex items-center gap-5">
-            <li>
-              <a
-                href={SOCIALS.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Duka on Telegram"
-                className="inline-flex h-11 w-11 items-center justify-center border border-ink/40 text-ink/80 transition-[background-color,border-color,color,transform] duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-accent"
-              >
-                <TelegramIcon />
-              </a>
-            </li>
-            <li>
-              <a
-                href={SOCIALS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Duka on Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center border border-ink/40 text-ink/80 transition-[background-color,border-color,color,transform] duration-500 ease-out-expo hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-accent"
-              >
-                <InstagramIcon />
-              </a>
-            </li>
-          </ul>
-        </div>
       </div>
 
-      {/* Band 3 — legal bar */}
-      <div className="relative z-10 border-t border-ink/20">
-        <div className="container-x py-6 text-xs text-ink/70 md:py-8">
-          <p>&copy; 2026 Duka. All rights reserved.</p>
-        </div>
-      </div>
-
-      {/* White brand asterisk, cut into the bottom-right corner */}
+      {/* Brand asterisk, cut into the bottom-right corner */}
       <ParallaxFloat
-        src="/graphics/3d_white.png"
+        src="/graphics/3d.png"
         width={2633}
-        height={2723}
+        height={2722}
         drift={-50}
         rotate={10}
-        className="absolute -bottom-16 -right-12 z-0 w-48 sm:w-64 md:-bottom-24 md:-right-16 md:w-96"
+        className="absolute -bottom-24 -right-16 z-0 w-40 opacity-90 sm:w-52 md:-bottom-28 md:-right-20 md:w-72"
       />
     </footer>
   );

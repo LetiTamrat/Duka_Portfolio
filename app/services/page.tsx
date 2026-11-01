@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { PageHero } from "@/components/site/PageHero";
+import { SectionLabel, Stripes, Tag } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -105,92 +107,80 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="container-x flex min-h-[70svh] flex-col items-center justify-center py-24 text-center md:py-36">
-        <TextReveal
-          as="h1"
-          text="A brand is a business built for the years ahead."
-          className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)]"
-        />
+      <PageHero
+        variant="services"
+        eyebrow="Services"
+        lines={[
+          { text: "A brand is a business", mark: "*" },
+          { text: "built for the", mark: "#" },
+          { text: "years ahead.", mark: "™" },
+        ]}
+        cta={{ label: "Start a project", href: "#form" }}
+      />
 
-        <Reveal delay={0.25} className="mt-10">
-          <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-ink/70">
-            Our approach as a leading marketing and branding agency combines
-            strategy, creative design, innovative technology, and performance
-            marketing. We collaborate with our clients to build strong
-            foundations, accelerate growth, and exceed goals.
-          </p>
-        </Reveal>
+      {/* ── Intro ────────────────────────────────────────────── */}
+      <section className="container-x studio-grid py-24 md:py-36">
+        <SectionLabel>Our approach</SectionLabel>
+        <TextReveal
+          as="h2"
+          text="Our approach as a leading marketing and branding agency combines strategy, creative design, innovative technology, and performance marketing. We collaborate with our clients to build strong foundations, accelerate growth, and exceed goals."
+          stagger={0.02}
+          className="max-w-4xl text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.3]"
+        />
       </section>
 
+      <Stripes />
+
       {/* ── Service sections ─────────────────────────────────── */}
-      <section className="container-x py-12 md:py-20">
-        {SERVICES.map((service) => (
+      <div className="container-x pb-12 pt-12 md:pt-20">
+        {SERVICES.map((service, i) => (
           <article
             key={service.id}
             id={service.id}
-            className="grid gap-10 border-t border-ink/15 py-20 first:border-t-0 md:grid-cols-12 md:py-28"
+            className="studio-grid scroll-mt-20 border-b border-ink py-16 last:border-b-0 md:py-24"
           >
-            <div className="md:col-span-4">
-              <Reveal>
-                <h2 className="max-w-xs text-[clamp(1.9rem,3.5vw,2.75rem)]">
-                  {service.name}
-                </h2>
-              </Reveal>
-              <Reveal delay={0.15} className="mt-10 hidden md:block">
-                <figure className="border-l-2 border-accent pl-6">
-                  <blockquote className="font-display text-lg italic leading-snug text-ink/80">
-                    &ldquo;{service.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-3 text-xs tracking-wide text-ink/60">
-                    {service.author}
-                  </figcaption>
-                </figure>
-              </Reveal>
+            <div>
+              <p className="font-mono text-sm text-ink/50">
+                ({String(i + 1).padStart(2, "0")})
+              </p>
             </div>
 
-            <div className="md:col-span-7 md:col-start-6">
-              <Reveal delay={0.1}>
-                <p className="text-lg leading-relaxed text-ink/75">
-                  {service.body}
-                </p>
+            <div>
+              <Reveal>
+                <h2 className="text-[clamp(2rem,3.4vw,2.75rem)]">{service.name}</h2>
+              </Reveal>
+              <Reveal delay={0.1} className="mt-6">
+                <p className="max-w-2xl text-lg leading-relaxed text-ink/65">{service.body}</p>
               </Reveal>
 
-              <Reveal delay={0.2} className="mt-12">
-                <p className="mb-5 text-xs uppercase tracking-[0.2em] text-ink/60">
-                  Services
-                </p>
-                <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <Reveal delay={0.15} className="mt-10">
+                <ul className="flex flex-wrap gap-2" aria-label={`${service.name} services`}>
                   {service.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-baseline gap-3 border-b border-ink/15 pb-3 text-sm text-ink/75"
-                    >
-                      <span aria-hidden className="text-accent">
-                        +
-                      </span>
-                      {item}
+                    <li key={item}>
+                      <Tag>{item}</Tag>
                     </li>
                   ))}
                 </ul>
               </Reveal>
 
-              <Reveal delay={0.25} className="mt-10 md:hidden">
-                <figure className="border-l-2 border-accent pl-6">
-                  <blockquote className="font-display text-lg italic leading-snug text-ink/80">
-                    &ldquo;{service.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-3 text-xs tracking-wide text-ink/60">
-                    {service.author}
-                  </figcaption>
+              <Reveal delay={0.2} className="mt-12">
+                <figure className="flex max-w-2xl gap-4 border-t border-ink/15 pt-6">
+                  <span aria-hidden className="font-hero text-3xl leading-none text-accent">
+                    &ldquo;
+                  </span>
+                  <div>
+                    <blockquote className="font-display text-lg leading-snug">
+                      {service.quote}
+                    </blockquote>
+                    <figcaption className="mt-2 font-mono text-xs text-ink/55">({service.author})</figcaption>
+                  </div>
                 </figure>
               </Reveal>
             </div>
           </article>
         ))}
-      </section>
+      </div>
 
-      {/* ── Closing CTA ──────────────────────────────────────── */}
       <CtaSection headline="Tell us what you need. We'll handle the rest." />
     </>
   );

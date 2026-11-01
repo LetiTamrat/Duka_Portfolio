@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
+import { CornerMarks } from "@/components/site/CornerMarks";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Providers } from "@/components/site/Providers";
-import { inter, rumelaz } from "./fonts";
+import { grotesk, inter, interTight, mono, rumelaz } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,10 +22,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${rumelaz.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${grotesk.variable} ${interTight.variable} ${mono.variable} ${rumelaz.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col">
         <Providers>
           <Header />
+          <CornerMarks />
           <main className="flex-1">{children}</main>
           <Footer />
         </Providers>

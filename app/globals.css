@@ -3,12 +3,16 @@
 @theme inline {
   /* ── Brand color tokens ─────────────────────────────── */
   --color-canvas: #f1f2f2;
-  --color-ink: #141414;
+  --color-paper: #ffffff;
+  --color-ink: #0c0c0c;
   --color-accent: #ffaa00;
 
   /* ── Typography tokens (wired to next/font variables) ── */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-rumelaz), var(--font-inter), ui-serif, serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-hero: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-fragment), ui-monospace, monospace;
+  --font-brand: var(--font-rumelaz), ui-serif, serif;
 
   /* ── Motion tokens ──────────────────────────────────── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,7 +39,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings always set in the display face */
   h1,
   h2,
   h3,
@@ -44,15 +47,15 @@
   h6 {
     font-family: var(--font-display);
     font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
-  /* Highlighted focus phrases inside headings/sections */
+  /* Emphasis phrases carry the Duka brand face */
   em,
   .highlight {
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-style: italic;
   }
 
@@ -72,44 +75,36 @@
   .container-x {
     margin-inline: auto;
     width: 100%;
-    max-width: 84rem;
-    padding-inline: 1.5rem;
+    max-width: 90rem;
+    padding-inline: 1rem;
   }
 
   @media (min-width: 768px) {
     .container-x {
-      padding-inline: 2.5rem;
+      padding-inline: 4.5rem;
     }
   }
 
   @media (min-width: 1280px) {
     .container-x {
-      padding-inline: 4rem;
+      padding-inline: 7.5rem;
     }
   }
 
-  /* Infinite client-logo loop */
-  .animate-marquee {
-    animation: marquee 80s linear infinite;
+  /* Studio grid: narrow label column + wide content column */
+  .studio-grid {
+    display: grid;
+    gap: 2rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee {
-      animation: none;
+  @media (min-width: 1024px) {
+    .studio-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: 3rem;
     }
   }
 
-  .marquee-mask {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
-  }
-
-  /* Premium link underline: slides in from left on hover */
+  /* Link underline: slides in from left on hover */
   .link-slide {
     position: relative;
   }
@@ -118,7 +113,7 @@
     content: "";
     position: absolute;
     left: 0;
-    bottom: -0.2em;
+    bottom: -0.15em;
     height: 1px;
     width: 100%;
     background-color: currentColor;
@@ -130,11 +125,5 @@
   .link-slide:hover::after {
     transform: scaleX(1);
     transform-origin: left center;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
   }
 }

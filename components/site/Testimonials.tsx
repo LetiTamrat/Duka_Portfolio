@@ -4,96 +4,80 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
 import { TextReveal } from "@/components/motion/TextReveal";
+import { Arrow, SectionLabel } from "@/components/site/ui";
 import { TESTIMONIALS } from "@/lib/content";
 import { DURATION, EASE_OUT_EXPO } from "@/lib/motion";
 
-const PER_SLIDE = 2;
-
-const SLIDES: (typeof TESTIMONIALS)[number][][] = [];
-for (let i = 0; i < TESTIMONIALS.length; i += PER_SLIDE) {
-  SLIDES.push(TESTIMONIALS.slice(i, i + PER_SLIDE));
-}
-
 type TestimonialsProps = {
-  /** Optional display headline above the slider. */
+  /** Optional headline above the slider. */
   title?: string;
 };
 
+/** One quote at a time, set large, with a counter and arrow controls. */
 export function Testimonials({ title }: TestimonialsProps) {
   const [[index, direction], setState] = useState<[number, number]>([0, 1]);
+  const total = TESTIMONIALS.length;
+  const t = TESTIMONIALS[index];
 
-  const go = (dir: number) =>
-    setState(([current]) => [
-      (current + dir + SLIDES.length) % SLIDES.length,
-      dir,
-    ]);
+  const go = (dir: number) => setState(([current]) => [(current + dir + total) % total, dir]);
 
   return (
-    <section className="bg-accent text-ink">
-      <div className="container-x py-24 md:py-36">
-      {title && (
-        <TextReveal
-          as="h2"
-          text={title}
-          className="mb-16 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] md:mb-20"
-        />
-      )}
+    <section data-theme="dark" className="bg-ink text-canvas">
+      <div className="container-x studio-grid py-24 md:py-36">
+        <div className="text-canvas">
+          <SectionLabel>Testimonials</SectionLabel>
+        </div>
 
-      <div className="overflow-hidden border-t border-ink/25">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, x: direction >= 0 ? 80 : -80 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction >= 0 ? -80 : 80 }}
-            transition={{ duration: DURATION.fast + 0.1, ease: EASE_OUT_EXPO }}
-            className="grid gap-12 py-14 md:grid-cols-2 md:gap-0 md:py-20"
-          >
-            {SLIDES[index].map((t, i) => (
-              <figure
-                key={t.author}
-                className={`flex flex-col justify-between gap-10 ${
-                  i === 1
-                    ? "border-t border-ink/25 pt-12 md:border-t-0 md:border-l md:pl-14 md:pt-0"
-                    : "md:pr-14"
-                }`}
+        <div>
+          {title && (
+            <TextReveal
+              as="h2"
+              text={title}
+              className="mb-14 max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)] md:mb-20"
+            />
+          )}
+
+          <div className="min-h-[14rem] border-t border-canvas/20 pt-10 md:min-h-[17rem] md:pt-14">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.figure
+                key={index}
+                initial={{ opacity: 0, x: direction >= 0 ? 60 : -60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: direction >= 0 ? -60 : 60 }}
+                transition={{ duration: DURATION.fast + 0.1, ease: EASE_OUT_EXPO }}
               >
-                <blockquote className="font-display text-2xl leading-snug md:text-3xl">
+                <blockquote className="max-w-4xl font-hero text-[clamp(1.9rem,4vw,3.5rem)] leading-[1.05] tracking-[-0.04em]">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="text-sm tracking-wide text-ink/75">
-                  {t.author}
-                </figcaption>
-              </figure>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+                <figcaption className="mt-8 font-mono text-sm text-canvas/60">({t.author})</figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
 
-      <div className="flex items-center justify-between border-t border-ink/25 pt-6">
-        <span className="text-sm tabular-nums text-ink/75">
-          {String(index + 1).padStart(2, "0")} /{" "}
-          {String(SLIDES.length).padStart(2, "0")}
-        </span>
-        <div className="flex gap-3">
-          <button
-            type="button"
-            aria-label="Previous testimonials"
-            onClick={() => go(-1)}
-            className="flex h-12 w-12 items-center justify-center border border-ink/40 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-accent"
-          >
-            &larr;
-          </button>
-          <button
-            type="button"
-            aria-label="Next testimonials"
-            onClick={() => go(1)}
-            className="flex h-12 w-12 items-center justify-center border border-ink/40 text-lg transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-accent"
-          >
-            &rarr;
-          </button>
+          <div className="mt-10 flex items-center justify-between border-t border-canvas/20 pt-6">
+            <span className="font-mono text-sm tabular-nums text-canvas/60">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() => go(-1)}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-canvas/40 transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-ink"
+              >
+                <Arrow className="rotate-180" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() => go(1)}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-canvas/40 transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-ink"
+              >
+                <Arrow />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );

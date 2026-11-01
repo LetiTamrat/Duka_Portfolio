@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { PageHero } from "@/components/site/PageHero";
+import { SectionLabel, Stripes } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,78 +25,73 @@ const TEAM = [
 export default function AboutPage() {
   return (
     <>
-      {/* ── Hero — Why we're here ────────────────────────────── */}
-      <section className="container-x flex min-h-[70svh] flex-col items-center justify-center py-24 text-center md:py-36">
-        <TextReveal
-          as="h1"
-          text="We're here to help you win for years."
-          className="mx-auto max-w-4xl text-[clamp(2.5rem,6vw,5rem)]"
-        />
+      <PageHero
+        variant="about"
+        eyebrow="About us"
+        lines={[
+          { text: "We're here to help", mark: "*" },
+          { text: "you win for years.", mark: "#" },
+        ]}
+        cta={{ label: "Meet the team", href: "#team" }}
+      />
 
-        <Reveal delay={0.3} className="mt-12 md:mt-16">
-          <div className="mx-auto flex max-w-2xl flex-col gap-7 text-lg leading-relaxed text-ink/75">
-            <p>
-              Every business comes to us with a goal: something they&rsquo;ve
-              built, believe in, and want to grow.
+      {/* ── Why we're here ───────────────────────────────────── */}
+      <section className="container-x studio-grid py-24 md:py-36">
+        <SectionLabel>Why we&rsquo;re here</SectionLabel>
+        <div>
+          <TextReveal
+            as="h2"
+            text="Every business comes to us with a goal: something they've built, believe in, and want to grow."
+            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+          />
+          <Reveal delay={0.15} className="mt-8">
+            <p className="text-lg text-ink/65">
+              Our job is to get them <em className="text-ink">there.</em>
             </p>
-            <p className="font-display text-2xl text-ink">
-              Our job is to get them there.
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
+      <Stripes />
+
       {/* ── Our team ─────────────────────────────────────────── */}
-      <section className="container-x border-t border-ink/15 py-24 md:py-36">
-        <div className="mb-16 grid gap-6 md:mb-24 md:grid-cols-12">
+      <section id="team" className="container-x studio-grid scroll-mt-24 py-24 md:py-36">
+        <SectionLabel>Our team</SectionLabel>
+        <div>
           <TextReveal
             as="h2"
             text="Our team."
-            className="text-[clamp(2rem,4.5vw,3.5rem)] md:col-span-4"
+            className="text-[clamp(2rem,3.4vw,2.75rem)]"
           />
-          <Reveal delay={0.15} className="md:col-span-5 md:col-start-7 md:self-end">
-            <p className="text-lg leading-relaxed text-ink/70">
+          <Reveal delay={0.15} className="mt-6">
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
               We are a passionate team of creative thinkers, problem solvers,
               and expert brand builders.
             </p>
           </Reveal>
-        </div>
 
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-3 md:gap-8">
-          {TEAM.map((member, i) => (
-            <Reveal key={member.name} delay={i * 0.08} className={i % 3 === 1 ? "md:mt-12" : ""}>
-              <article className="group">
-                <div className="relative mb-4 aspect-[3/4] overflow-hidden border border-ink/15 bg-ink/5">
-                  <Image
-                    src={member.src}
-                    alt={member.name}
-                    fill
-                    sizes="(min-width: 768px) 30vw, 50vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 to-transparent"
-                  />
-                  <h3
-                    aria-label={member.name}
-                    className="absolute bottom-4 left-4 right-4 font-display text-2xl leading-[1.05] text-canvas transition-colors duration-300 group-hover:text-accent md:bottom-5 md:left-5 md:text-4xl"
-                  >
-                    <span aria-hidden>{member.name.split(" ")[0]}</span>
-                    <br aria-hidden />
-                    <span aria-hidden>
-                      {member.name.split(" ").slice(1).join(" ")}
-                    </span>
-                  </h3>
-                </div>
-                <p className="text-sm text-ink/65">{member.role}</p>
-              </article>
-            </Reveal>
-          ))}
+          <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-20 md:grid-cols-3 md:gap-x-6 md:gap-y-14">
+            {TEAM.map((member, i) => (
+              <Reveal key={member.name} delay={(i % 3) * 0.08}>
+                <article className="group">
+                  <div className="relative mb-4 aspect-[4/5] overflow-hidden bg-ink/5">
+                    <Image
+                      src={member.src}
+                      alt={member.name}
+                      fill
+                      sizes="(min-width: 768px) 25vw, 50vw"
+                      className="object-cover grayscale transition-[filter,transform] duration-700 ease-out-expo group-hover:scale-[1.03] group-hover:grayscale-0"
+                    />
+                  </div>
+                  <h3 className="text-lg md:text-xl">{member.name}</h3>
+                  <p className="mt-1 font-mono text-xs uppercase text-ink/55">{member.role}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── Closing CTA ──────────────────────────────────────── */}
       <CtaSection headline="Let's build something together." />
     </>
   );
