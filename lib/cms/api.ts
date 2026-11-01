@@ -23,8 +23,12 @@ import {
 import type {
   Client,
   CmsImage,
+  CmsVideo,
   ContactInfo,
   HomeContent,
+  MediaAspect,
+  MediaItem,
+  PortableTextBlock,
   Project,
   ProjectBlock,
   ProjectCard,
@@ -106,25 +110,68 @@ export async function getProjects(): Promise<ProjectCard[]> {
   return data ? data.filter((p) => !!p?.slug).map(card) : FALLBACK_PROJECTS;
 }
 
+type RawVideo = { src?: string | null; mimeType?: string | null; poster?: RawImage; alt?: string | null } | null | undefined;
+
+function video(raw: RawVideo): CmsVideo | undefined {
+  if (!raw?.src) return undefined;
+  return { src: raw.src, mimeType: raw.mimeType ?? undefined, poster: img(raw.poster), alt: raw.alt ?? undefined };
+}
+
+type RawMediaItem = { _key: string; kind?: "image" | "video"; image?: RawImage; video?: RawVideo };
+type RawBlock =
+  | { _key: string; _type: "mediaRow"; aspect?: MediaAspect | null; items?: RawMediaItem[] | null }
+  | { _key: string; _type: "textSection"; label?: string | null; heading?: string | null; body?: PortableTextBlock[] | null };
+
+const ASPECTS: MediaAspect[] = ["auto", "16/9", "4/3", "1/1", "4/5"];
+
+function block(raw: RawBlock): ProjectBlock | null {
+  if (raw._type === "mediaRow") {
+    const items = (raw.items ?? []).flatMap((item): MediaItem[] => {
+      if (item.kind === "image") {
+        const image = img(item.image);
+        return image ? [{ _key: item._key, kind: "image", image }] : [];
+      }
+      if (item.kind === "video") {
+        const v = video(item.video);
+        return v ? [{ _key: item._key, kind: "video", video: v }] : [];
+      }
+      return [];
+    });
+    if (!items.length) return null;
+    const aspect = raw.aspect && ASPECTS.includes(raw.aspect) ? raw.aspect : "auto";
+    return { _key: raw._key, _type: "mediaRow", aspect, items: items.slice(0, 3) };
+  }
+  if (raw._type === "textSection" && raw.heading) {
+    return {
+      _key: raw._key,
+      _type: "textSection",
+      label: raw.label ?? undefined,
+      heading: raw.heading,
+      body: raw.body ?? [],
+    };
+  }
+  return null;
+}
+
 export async function getProject(slug: string): Promise<Project | null> {
   if (!client) return FALLBACK_PROJECTS.find((p) => p.slug === slug) ?? null;
   const data = await sanityFetch<
     RawCard & {
-      details: Project["details"];
-      liveUrl?: string;
-      body: (ProjectBlock & { images?: RawImage[] })[];
+      headline?: string | null;
+      details?: Project["details"] | null;
+      liveUrl?: string | null;
+      coverVideo?: RawVideo;
+      body?: RawBlock[] | null;
     }
   >(PROJECT_QUERY, ["project", "client"], { slug });
   if (!data) return null;
   return {
     ...card(data),
-    details: data.details ?? [],
+    headline: data.headline?.trim() || undefined,
+    details: (data.details ?? []).filter((d) => d.label),
     liveUrl: data.liveUrl ?? undefined,
-    body: (data.body ?? []).map((block) =>
-      block._type === "gallery"
-        ? { ...block, images: (block.images ?? []).map(img).filter((i): i is CmsImage => !!i) }
-        : block,
-    ),
+    coverVideo: video(data.coverVideo),
+    body: (data.body ?? []).map(block).filter((b): b is ProjectBlock => !!b),
   };
 }
 

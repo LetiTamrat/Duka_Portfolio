@@ -30,15 +30,32 @@ export const HOME_QUERY = defineQuery(`*[_type == "homePage" && _id == "homePage
 export const PROJECTS_QUERY = defineQuery(`*[_type == "project" && defined(slug.current)]
   | order(coalesce(order, 999) asc, _createdAt desc){ ${PROJECT_CARD} }`);
 
+const VIDEO = (file: string, extra = "") => `{
+  "src": ${file}.asset->url,
+  "mimeType": ${file}.asset->mimeType${extra}
+}`;
+
 export const PROJECT_QUERY = defineQuery(`*[_type == "project" && slug.current == $slug][0]{
   ${PROJECT_CARD},
-  "details": coalesce(details, []),
+  headline,
+  "details": coalesce(details[]{ _key, label, "value": coalesce(value, []) }, []),
   liveUrl,
+  "coverVideo": select(defined(coverVideo.asset) => ${VIDEO("coverVideo")}),
   "body": coalesce(body[]{
     _key,
     _type,
-    _type == "gallery" => { "images": images[]${IMG} },
-    _type == "textSection" => { label, heading, body }
+    _type == "mediaRow" => {
+      "aspect": coalesce(aspect, "auto"),
+      "items": coalesce(items[]{
+        _key,
+        _type == "image" => { "kind": "image", "image": @${IMG} },
+        _type == "videoItem" => {
+          "kind": "video",
+          "video": ${VIDEO("file", `, "poster": poster${IMG}, alt`)}
+        }
+      }, [])
+    },
+    _type == "textSection" => { label, heading, "body": coalesce(body, []) }
   }, [])
 }`);
 

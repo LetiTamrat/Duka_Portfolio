@@ -1,4 +1,7 @@
 /** Shapes the frontend renders — identical whether data comes from Sanity or the fallback. */
+import type { PortableTextBlock } from "next-sanity";
+
+export type { PortableTextBlock };
 
 export type CmsImage = {
   src: string;
@@ -6,6 +9,13 @@ export type CmsImage = {
   height: number;
   alt?: string;
   lqip?: string;
+};
+
+export type CmsVideo = {
+  src: string;
+  mimeType?: string;
+  poster?: CmsImage;
+  alt?: string;
 };
 
 export type Client = {
@@ -33,13 +43,22 @@ export type ProjectCard = {
   cover?: CmsImage;
 };
 
+export type MediaItem =
+  | { _key: string; kind: "image"; image: CmsImage }
+  | { _key: string; kind: "video"; video: CmsVideo };
+
+/** "auto" or a CSS aspect-ratio like "16/9". */
+export type MediaAspect = "auto" | "16/9" | "4/3" | "1/1" | "4/5";
+
 export type ProjectBlock =
-  | { _key: string; _type: "gallery"; images: CmsImage[] }
-  | { _key: string; _type: "textSection"; label?: string; heading: string; body?: string };
+  | { _key: string; _type: "mediaRow"; aspect: MediaAspect; items: MediaItem[] }
+  | { _key: string; _type: "textSection"; label?: string; heading: string; body: PortableTextBlock[] };
 
 export type Project = ProjectCard & {
-  details: { _key: string; label: string; value: string }[];
+  headline?: string;
+  details: { _key: string; label: string; value: PortableTextBlock[] }[];
   liveUrl?: string;
+  coverVideo?: CmsVideo;
   body: ProjectBlock[];
 };
 
