@@ -16,7 +16,7 @@ export default defineConfig({
   name: "duka",
   title: "Duka",
   basePath: "/studio",
-  projectId: projectId || "missing-project-id",
+  projectId,
   dataset,
   apiVersion,
   plugins: [structureTool({ structure })],
