@@ -63,7 +63,7 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          light ? "text-canvas" : "text-ink"
+          light ? "text-canvas" : "bg-canvas/85 text-ink backdrop-blur-md"
         }`}
       >
         <div className="mx-auto grid h-20 max-w-[90rem] grid-cols-[1fr_auto] items-center px-4 md:grid-cols-[1fr_auto_1fr] md:px-8">

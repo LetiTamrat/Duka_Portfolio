@@ -101,18 +101,3 @@ export function PillLink({ href, children, tone = "light", external, className =
     </Link>
   );
 }
-
-/** Stacked bars of growing weight — the studio's section divider. */
-export function Stripes({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const color = tone === "dark" ? "bg-ink" : "bg-canvas";
-  return (
-    <div aria-hidden className="container-x">
-      <div className="flex flex-col gap-3 py-2 md:gap-4">
-        <span className={`block h-px ${color}`} />
-        <span className={`block h-2 ${color}`} />
-        <span className={`block h-4 ${color}`} />
-        <span className={`block h-px ${color}`} />
-      </div>
-    </div>
-  );
-}

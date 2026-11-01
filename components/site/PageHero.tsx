@@ -27,7 +27,7 @@ type PageHeroProps = {
 
 /**
  * Shared hero: a live ASCII field behind a stacked, tightly tracked
- * headline, with a meta bar (year · scroll cue · CTA) along the bottom.
+ * headline, with the call to action centered underneath.
  */
 export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroProps) {
   const label = lines.map((l) => l.text).join(" ");
@@ -49,7 +49,7 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroPr
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(10,9,8,0.62),rgba(10,9,8,0)_100%)]"
       />
 
-      <div className="container-x flex flex-1 flex-col items-center justify-center pb-10 pt-32 text-center">
+      <div className="container-x flex flex-1 flex-col items-center justify-center pb-20 pt-32 text-center">
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -89,24 +89,18 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroPr
             {sub}
           </motion.p>
         )}
-      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: DURATION.slow, delay: 0.8 }}
-        className="container-x grid grid-cols-2 items-center gap-4 pb-6 md:grid-cols-3 md:pb-8"
-      >
-        <span className="font-mono text-xs text-canvas/60 md:text-sm">/ 2026 /</span>
-        <span className="hidden text-center font-mono text-xs text-canvas/60 md:block md:text-sm">
-          Scroll down
-        </span>
-        <div className="justify-self-end">
-          <PillLink href={cta.href} tone="outline-light">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATION.base, delay: 0.75, ease: EASE_OUT_EXPO }}
+          className="mt-10 md:mt-12"
+        >
+          <PillLink href={cta.href} tone="light">
             {cta.label}
           </PillLink>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

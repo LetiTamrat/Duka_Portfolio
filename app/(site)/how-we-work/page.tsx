@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { PageHero } from "@/components/site/PageHero";
-import { PillLink, SectionLabel, Stripes, Tag } from "@/components/site/ui";
+import { PillLink, SectionLabel, Tag } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "How We Work",
@@ -114,10 +114,8 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <Stripes />
-
       {/* ── Why work with us ─────────────────────────────────── */}
-      <section data-theme="dark" className="mt-24 bg-ink text-canvas md:mt-36">
+      <section data-theme="dark" className="bg-ink text-canvas">
         <div className="container-x studio-grid py-24 md:py-36">
           <div>
             <PillLink href="/services" tone="light">

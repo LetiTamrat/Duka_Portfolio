@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { PageHero } from "@/components/site/PageHero";
-import { SectionLabel, Stripes, Tag } from "@/components/site/ui";
+import { SectionLabel, Tag } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -128,8 +128,6 @@ export default function ServicesPage() {
           className="max-w-4xl text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.3]"
         />
       </section>
-
-      <Stripes />
 
       {/* ── Service sections ─────────────────────────────────── */}
       <div className="container-x pb-12 pt-12 md:pt-20">

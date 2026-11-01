@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { ParallaxFloat } from "@/components/motion/ParallaxFloat";
 import { ArrowUpRight, PillLink } from "@/components/site/ui";
+import { getContact, telHref } from "@/lib/cms/api";
 
 const NAVIGATE = [
   { label: "Home", href: "/" },
@@ -20,22 +21,15 @@ const SERVICES = [
   { label: "Ongoing brand support", href: "/services#ongoing-brand-support" },
 ] as const;
 
-const CONTACT = [
-  { label: "duka.creativess@gmail.com", href: "mailto:duka.creativess@gmail.com" },
-  { label: "+251 905 093 496", href: "tel:+251905093496" },
-  { label: "+251 943 195 220", href: "tel:+251943195220" },
-] as const;
-
-// TODO: real profile URLs pending from Duka — copy doc lists these as
-// "[Telegram icon link] [Instagram icon link]" placeholders.
-const SOCIALS = [
-  { label: "Telegram", href: "#" },
-  { label: "Instagram", href: "#" },
-] as const;
-
 const LINK = "link-slide text-canvas/70 transition-colors duration-300 hover:text-canvas";
 
-export function Footer() {
+export async function Footer() {
+  const contact = await getContact();
+  const contactLinks = [
+    { label: contact.email, href: `mailto:${contact.email}` },
+    ...contact.phones.map((phone) => ({ label: phone, href: telHref(phone) })),
+  ];
+
   return (
     <footer data-theme="dark" className="relative overflow-hidden bg-ink text-canvas">
       <div className="container-x relative z-10 pb-10 pt-24 md:pt-32">
@@ -59,7 +53,7 @@ export function Footer() {
             <div>
               <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Contact)</h2>
               <ul className="flex flex-col gap-2.5">
-                {CONTACT.map((item) => (
+                {contactLinks.map((item) => (
                   <li key={item.href}>
                     <a href={item.href} className={`${LINK} break-all font-display`}>
                       {item.label}
@@ -98,13 +92,13 @@ export function Footer() {
         </div>
 
         {/* Band 3 — legal + socials */}
-        <div className="mt-20 flex flex-col gap-4 border-t border-canvas/15 pt-6 font-mono text-xs text-canvas/55 sm:flex-row sm:items-center sm:justify-between md:mt-28">
+        <div className="mt-20 flex flex-col gap-4 border-t border-canvas/15 pt-6 font-mono text-xs text-canvas/55 sm:flex-row sm:items-center sm:gap-12 md:mt-28">
           <p>&copy; 2026 Duka. All rights reserved.</p>
           <ul className="flex gap-6">
-            {SOCIALS.map((s) => (
+            {contact.socials.map((s) => (
               <li key={s.label}>
                 <a
-                  href={s.href}
+                  href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent"
