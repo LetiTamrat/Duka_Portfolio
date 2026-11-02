@@ -1,6 +1,7 @@
 "use server";
 
 import { getContact } from "@/lib/cms/api";
+import { findEmailProblem } from "@/lib/email-check";
 
 export type ContactField = "name" | "email" | "company" | "phone" | "website" | "message";
 
@@ -25,6 +26,12 @@ const MAX_LENGTH: Record<ContactField, number> = {
 
 /** Resend's shared sender works without a verified domain. Set CONTACT_FROM_EMAIL once duka.agency is verified. */
 const DEFAULT_FROM = "Duka Website <onboarding@resend.dev>";
+
+/** Allows international formats such as "+251 911 000 000", with 7 to 15 digits (the E.164 maximum). */
+function isPhoneNumber(value: string) {
+  const digits = value.replace(/\D/g, "").length;
+  return /^\+?[\d\s().-]+$/.test(value) && digits >= 7 && digits <= 15;
+}
 
 const readField = (form: FormData, field: ContactField) =>
   String(form.get(field) ?? "").trim().slice(0, MAX_LENGTH[field]);
@@ -104,7 +111,9 @@ export async function sendContactMessage(
 
   const errors: ContactFormState["errors"] = {};
   if (!values.name) errors.name = "Please add your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "Please add a valid email address.";
+  const emailProblem = await findEmailProblem(values.email);
+  if (emailProblem) errors.email = emailProblem;
+  if (!isPhoneNumber(values.phone)) errors.phone = "Please add a valid phone number.";
   if (!values.message) errors.message = "Please tell us about your project.";
   if (Object.keys(errors).length > 0) return { status: "error", values, errors };
 
@@ -114,7 +123,7 @@ export async function sendContactMessage(
     `Name: ${values.name}`,
     `Email: ${values.email}`,
     values.company && `Company: ${values.company}`,
-    values.phone && `Phone: ${values.phone}`,
+    `Phone: ${values.phone}`,
     values.website && `Website: ${values.website}`,
   ].filter(Boolean);
   const body = `${details.join("\n")}\n\n${values.message}`;

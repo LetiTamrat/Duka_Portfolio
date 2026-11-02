@@ -120,7 +120,7 @@ export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
                   <Field id={`${id}-name`} name="name" label="Your name" state={state} required autoComplete="name" maxLength={120} />
                   <Field id={`${id}-email`} name="email" label="Your email" state={state} required type="email" autoComplete="email" maxLength={254} />
                   <Field id={`${id}-company`} name="company" label="Company name" state={state} autoComplete="organization" maxLength={160} />
-                  <Field id={`${id}-phone`} name="phone" label="Phone number" state={state} type="tel" autoComplete="tel" maxLength={40} />
+                  <Field id={`${id}-phone`} name="phone" label="Phone number" state={state} required type="tel" autoComplete="tel" maxLength={40} />
                 </div>
 
                 {/* Text, not type="url": browsers would reject "duka.agency" without https://. */}
