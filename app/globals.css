@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Mouse-driven desktop: wide screen with a hover-capable pointer. */
+@custom-variant can-hover (@media (hover: hover) and (min-width: 768px));
+
 @theme inline {
   /* ── Brand color tokens ─────────────────────────────── */
   --color-canvas: #f1f2f2;
