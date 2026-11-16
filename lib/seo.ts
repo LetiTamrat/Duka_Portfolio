@@ -12,8 +12,10 @@ import {
 } from "@/lib/site";
 
 type PageMetadataInput = {
-  /** Page title; the root layout appends " | Duka". */
+  /** Page title; the root layout appends " | Duka Branding Agency". */
   title: string;
+  /** Use the title exactly as given, without the brand suffix. */
+  absoluteTitle?: boolean;
   description: string;
   /** Root-relative path, used as the canonical URL. */
   path: string;
@@ -30,15 +32,15 @@ const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Duka: We're different, you should be too.",
+  alt: `${SITE_NAME}: We're different, you should be too.`,
 };
 
 /** Title, description, canonical, and share tags for one page. */
-export function pageMetadata({ title, description, path, image, noindex }: PageMetadataInput): Metadata {
-  const shareTitle = `${title} | ${SITE_NAME}`;
+export function pageMetadata({ title, description, path, image, noindex, absoluteTitle }: PageMetadataInput): Metadata {
+  const shareTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const images = [image ?? DEFAULT_SHARE_IMAGE];
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {

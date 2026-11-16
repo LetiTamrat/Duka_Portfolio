@@ -10,7 +10,7 @@ import { getContact, telHref } from "@/lib/cms/api";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
-  title: "Contact Us About a Branding or Website Project",
+  title: "Start a Branding or Website Project",
   description:
     "Every project starts with a conversation. Call, message, or email Duka to talk about your brand, website, or content, and reach the people doing the work.",
   path: "/contact",

@@ -1,10 +1,13 @@
 /** Site-wide identity used by metadata, the sitemap, and structured data. */
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://duka.agency").replace(/\/$/, "");
-export const SITE_NAME = "Duka";
+export const SITE_NAME = "Duka Branding Agency";
 
 /** Other names people search for; helps Google tell Duka from unrelated "Duka" brands. */
-export const SITE_ALTERNATE_NAMES = ["Duka Creative Studio", "Duka Creatives"];
+export const SITE_ALTERNATE_NAMES = ["Duka", "Duka Creatives"];
+
+/** Home page title: the brand leads, since "| Duka Branding Agency" after "…Agency" would repeat itself. */
+export const SITE_TITLE = `${SITE_NAME} | Branding & Web Design in Addis Ababa`;
 
 export const SITE_DESCRIPTION =
   "Duka is a strategy-led branding and web design agency in Addis Ababa, Ethiopia. We build brand identities, websites, and content that help businesses grow.";

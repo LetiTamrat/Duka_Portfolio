@@ -12,16 +12,14 @@ import { Arrow, PillLink, SectionLabel, Tag } from "@/components/site/ui";
 import { ProjectList } from "@/components/work/ProjectList";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
 import { pageMetadata } from "@/lib/seo";
-import { SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Branding & Web Design Agency in Addis Ababa",
-    description: SITE_DESCRIPTION,
-    path: "/",
-  }),
-  title: { absolute: "Branding & Web Design Agency in Addis Ababa | Duka" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: SITE_TITLE,
+  absoluteTitle: true,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 const CAPABILITIES = [
   {
@@ -64,7 +62,7 @@ export default async function HomePage() {
       <PageHero
         variant="home"
         tall
-        eyebrow="Duka Creative Studio · Branding & web design in Addis Ababa"
+        eyebrow="Duka Branding Agency · Brand & web design in Addis Ababa"
         lines={[
           { text: "We're different,", mark: "*" },
           { text: "you should be too.", mark: "™" },
