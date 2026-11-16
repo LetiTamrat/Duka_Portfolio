@@ -7,108 +7,17 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionLabel, Tag } from "@/components/site/ui";
 import { breadcrumbSchema, pageMetadata, providerRef, webPageSchema } from "@/lib/seo";
+import { SERVICES } from "@/lib/services";
 import { absoluteUrl } from "@/lib/site";
 
 const PAGE = {
-  title: "Branding, Web Design & Content Services",
+  title: "Branding, Web & Software Services",
   description:
-    "Brand strategy, logo and visual identity design, brand guidelines, content, social media, and website development from one strategy-led team in Addis Ababa.",
+    "Brand strategy, visual identity, campaigns and content, websites and e-commerce, custom software, ERP and CRM, and digital marketing from one team in Addis Ababa.",
   path: "/services",
 };
 
 export const metadata: Metadata = pageMetadata(PAGE);
-
-const SERVICES = [
-  {
-    id: "strategy-brand-identity",
-    name: "Strategy & brand identity",
-    body: "We sharpen your position, then shape it into a name, a voice, and a mark that fits. Every choice is backed by research into your audience and your market.",
-    items: [
-      "Brand positioning",
-      "Naming",
-      "Brand voice & tone",
-      "Brand story & narrative",
-      "Competitive analysis",
-      "Audience & market research",
-      "Logo design",
-      "Visual identity design",
-      "Brand architecture",
-    ],
-    quote: "Captured who we are perfectly. Duka really listened.",
-    author: "Startup Garage",
-  },
-  {
-    id: "brand-guidelines-systems",
-    name: "Brand guidelines & systems",
-    body: "Clear, repeatable rules for type, color, imagery, and layout, so your brand looks the same everywhere. Your team gets a system they can use with confidence.",
-    items: [
-      "Brand guidelines documentation",
-      "Design system architecture",
-      "Typography system & type pairing",
-      "Color palette & usage rules",
-      "Icon & illustration system",
-      "Asset library & templates",
-      "Brand application standards (print, digital, environmental)",
-      "Photography & imagery guidelines",
-      "Internal brand rollout toolkit",
-    ],
-    quote: "Iterated until it was perfect — couldn't be happier.",
-    author: "Zemenay Tech",
-  },
-  {
-    id: "content-creation-social-media",
-    name: "Content creation & social media",
-    body: "A plan, a recognizable voice, and a steady stream of content: written, shot, and designed by us. We manage the community it builds and report on what's working.",
-    items: [
-      "Social media strategy & channel planning",
-      "Content calendars & editorial planning",
-      "Copywriting for content & social",
-      "Photography & videography direction",
-      "Graphic design for social & campaigns",
-      "Community management & engagement",
-      "Campaign content development",
-      "Content performance analytics & reporting",
-    ],
-    quote: "Helped us stand out in meaningful ways.",
-    author: "Chewata Awaqi",
-  },
-  {
-    id: "website-development",
-    name: "Website development",
-    body: "We design the interface, build the site, and test it for speed before launch. You get a fast website your team can update, with room to grow.",
-    items: [
-      "UX/UI design",
-      "Website design",
-      "Front-end development",
-      "Back-end development",
-      "E-commerce development",
-      "CMS setup & integration",
-      "Site performance optimization",
-      "Technical SEO foundations",
-      "Responsive & mobile design",
-      "Ongoing site maintenance",
-    ],
-    quote: "Fast, clean, and on point. Exactly what we needed.",
-    author: "Dermit",
-  },
-  {
-    id: "ongoing-brand-support",
-    name: "Ongoing brand support",
-    body: "We stay close after launch: refreshing assets, updating guidelines, and keeping your brand current as the business grows.",
-    items: [
-      "Brand health audits",
-      "Periodic brand check-ins",
-      "Asset updates and refreshes",
-      "On-demand design support",
-      "Brand guideline updates",
-      "Brand training workshops for internal teams",
-      "New-hire brand onboarding sessions",
-      "Ongoing strategic consulting",
-    ],
-    quote: "Unique approach, result-focused every time.",
-    author: "Invo Cash",
-  },
-] as const;
 
 export default function ServicesPage() {
   return (
@@ -136,7 +45,7 @@ export default function ServicesPage() {
       />
       <PageHero
         variant="services"
-        eyebrow="Branding, web design & content services"
+        eyebrow="Branding, creative & digital services"
         lines={[
           { text: "A brand is a business", mark: "*" },
           { text: "built for the", mark: "#" },
@@ -188,19 +97,23 @@ export default function ServicesPage() {
                 </ul>
               </Reveal>
 
-              <Reveal delay={0.2} className="mt-12">
-                <figure className="flex max-w-2xl gap-4 border-t border-ink/15 pt-6">
-                  <span aria-hidden className="font-hero text-3xl leading-none text-accent">
-                    &ldquo;
-                  </span>
-                  <div>
-                    <blockquote className="font-display text-lg leading-snug">
-                      {service.quote}
-                    </blockquote>
-                    <figcaption className="mt-2 font-mono text-xs text-ink/55">({service.author})</figcaption>
-                  </div>
-                </figure>
-              </Reveal>
+              {service.quote && (
+                <Reveal delay={0.2} className="mt-12">
+                  <figure className="flex max-w-2xl gap-4 border-t border-ink/15 pt-6">
+                    <span aria-hidden className="font-hero text-3xl leading-none text-accent">
+                      &ldquo;
+                    </span>
+                    <div>
+                      <blockquote className="font-display text-lg leading-snug">
+                        {service.quote.text}
+                      </blockquote>
+                      <figcaption className="mt-2 font-mono text-xs text-ink/55">
+                        ({service.quote.author})
+                      </figcaption>
+                    </div>
+                  </figure>
+                </Reveal>
+              )}
             </div>
           </article>
         ))}

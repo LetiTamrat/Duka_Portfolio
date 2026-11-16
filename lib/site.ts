@@ -10,7 +10,7 @@ export const SITE_ALTERNATE_NAMES = ["Duka", "Duka Creatives"];
 export const SITE_TITLE = `${SITE_NAME} | Branding & Web Design in Addis Ababa`;
 
 export const SITE_DESCRIPTION =
-  "Duka is a strategy-led branding and web design agency in Addis Ababa, Ethiopia. We build brand identities, websites, and content that help businesses grow.";
+  "Duka is an independent branding, creative, and digital solutions agency in Addis Ababa, Ethiopia. We build brands, websites, and software that help businesses grow.";
 
 export const SITE_CITY = "Addis Ababa";
 /** ISO 3166 country code. */

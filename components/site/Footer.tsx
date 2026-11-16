@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ParallaxFloat } from "@/components/motion/ParallaxFloat";
 import { ArrowUpRight, PillLink } from "@/components/site/ui";
 import { getContact, telHref } from "@/lib/cms/api";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 const NAVIGATE = [
   { label: "Home", href: "/" },
@@ -11,14 +12,6 @@ const NAVIGATE = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
-] as const;
-
-const SERVICES = [
-  { label: "Strategy & brand identity", href: "/services#strategy-brand-identity" },
-  { label: "Brand guidelines & systems", href: "/services#brand-guidelines-systems" },
-  { label: "Content creation & social media", href: "/services#content-creation-social-media" },
-  { label: "Website development", href: "/services#website-development" },
-  { label: "Ongoing brand support", href: "/services#ongoing-brand-support" },
 ] as const;
 
 const LINK = "link-slide text-canvas/70 transition-colors duration-300 hover:text-canvas";
@@ -79,10 +72,10 @@ export async function Footer() {
             <div>
               <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Services)</h2>
               <ul className="flex flex-col gap-2.5">
-                {SERVICES.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={`${LINK} font-display`}>
-                      {link.label}
+                {SERVICES.map((service) => (
+                  <li key={service.id}>
+                    <Link href={serviceHref(service)} className={`${LINK} font-display`}>
+                      {service.name}
                     </Link>
                   </li>
                 ))}
@@ -93,7 +86,7 @@ export async function Footer() {
 
         {/* Band 3 — legal + socials */}
         <div className="mt-20 flex flex-col gap-4 border-t border-canvas/15 pt-6 font-mono text-xs text-canvas/55 sm:flex-row sm:items-center sm:gap-12 md:mt-28">
-          <p>&copy; 2026 Duka. All rights reserved.</p>
+          <p>&copy; 2026 Duka Branding Agency. All rights reserved.</p>
           <ul className="flex gap-6">
             {contact.socials.map((s) => (
               <li key={s.label}>

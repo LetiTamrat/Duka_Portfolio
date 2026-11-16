@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import type { ContactInfo } from "@/lib/cms/types";
+import { SERVICES } from "@/lib/services";
 import {
   SITE_ALTERNATE_NAMES,
   SITE_CITY,
@@ -102,14 +103,7 @@ export function siteSchema(contact: ContactInfo) {
         contactType: "sales",
       })),
       sameAs: contact.socials.map((s) => profileUrl(s.url)).filter(Boolean),
-      knowsAbout: [
-        "Brand strategy",
-        "Brand identity design",
-        "Brand guidelines",
-        "Content creation",
-        "Social media marketing",
-        "Website development",
-      ],
+      knowsAbout: SERVICES.map((service) => service.name),
     },
     {
       "@type": "WebSite",

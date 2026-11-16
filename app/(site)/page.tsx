@@ -12,6 +12,7 @@ import { Arrow, PillLink, SectionLabel, Tag } from "@/components/site/ui";
 import { ProjectList } from "@/components/work/ProjectList";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
 import { pageMetadata } from "@/lib/seo";
+import { SERVICES, serviceHref } from "@/lib/services";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,39 +21,6 @@ export const metadata: Metadata = pageMetadata({
   description: SITE_DESCRIPTION,
   path: "/",
 });
-
-const CAPABILITIES = [
-  {
-    name: "Strategy & brand identity",
-    blurb: "Clarity first: who you are, what you stand for, how you show up.",
-    tags: ["Positioning", "Naming", "Visual identity"],
-    href: "/services#strategy-brand-identity",
-  },
-  {
-    name: "Brand guidelines & systems",
-    blurb: "Clear rules that keep your brand consistent everywhere.",
-    tags: ["Guidelines", "Design systems", "Templates"],
-    href: "/services#brand-guidelines-systems",
-  },
-  {
-    name: "Content creation & social media",
-    blurb: "Visuals and stories built to earn attention, then keep it.",
-    tags: ["Social strategy", "Copywriting", "Campaigns"],
-    href: "/services#content-creation-social-media",
-  },
-  {
-    name: "Website development",
-    blurb: "Sites that load fast, read clean, and turn visitors into customers.",
-    tags: ["UX/UI", "Development", "E-commerce"],
-    href: "/services#website-development",
-  },
-  {
-    name: "Ongoing brand support",
-    blurb: "We stay on after launch to keep your brand sharp.",
-    tags: ["Audits", "Refreshes", "Consulting"],
-    href: "/services#ongoing-brand-support",
-  },
-] as const;
 
 export default async function HomePage() {
   const [home, clients, team] = await Promise.all([getHome(), getClients(), getTeam()]);
@@ -101,21 +69,21 @@ export default async function HomePage() {
           <div>
             <TextReveal
               as="h2"
-              text="Five disciplines. One point of view."
+              text="Six disciplines. One point of view."
               className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
             />
             <Reveal delay={0.15} className="mt-6">
               <p className="max-w-2xl text-lg leading-relaxed text-canvas/65">
-                Brand, website, or content: every project starts from the same
-                place, strategy.
+                Brand, content, website, or software: every project starts from
+                the same place, strategy.
               </p>
             </Reveal>
 
             <ul className="mt-14 border-t border-canvas/30 md:mt-20">
-              {CAPABILITIES.map((cap, i) => (
-                <li key={cap.href} className="border-b border-canvas/30">
+              {SERVICES.map((cap, i) => (
+                <li key={cap.id} className="border-b border-canvas/30">
                   <Reveal delay={i * 0.05} y={16}>
-                    <Link href={cap.href} className="group flex flex-col gap-3 py-6 md:py-7">
+                    <Link href={serviceHref(cap)} className="group flex flex-col gap-3 py-6 md:py-7">
                       <div className="flex items-center gap-x-6 gap-y-3 max-md:flex-wrap">
                         <h3 className="text-2xl transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-1.5 group-hover:text-accent md:text-[1.9rem]">
                           {cap.name}
