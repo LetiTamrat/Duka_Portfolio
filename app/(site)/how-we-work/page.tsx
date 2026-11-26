@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
+import { ProcessStack, type ProcessStep } from "@/components/process/ProcessStack";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { PillLink, SectionLabel, Tag } from "@/components/site/ui";
+import { PillLink, SectionLabel } from "@/components/site/ui";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
@@ -17,56 +18,72 @@ const PAGE = {
 
 export const metadata: Metadata = pageMetadata(PAGE);
 
-const STEPS = [
+const STEPS: readonly ProcessStep[] = [
   {
     index: "01",
     title: "Discovery",
+    icon: "/graphics/process/discovery.webp",
+    theme: "paper",
     headline: "We start with the right questions.",
     body: "We start by learning your business: goals, customers, challenges, and what you've already tried. Every brief is built around the business you actually run.",
   },
   {
     index: "02",
     title: "Strategy & Research",
+    icon: "/graphics/process/strategy.webp",
+    theme: "accent",
     headline: "Ideas are easy. Insight is earned.",
     body: "We study your market, competitors, and audience to find where you can stand out. Every decision after this gets easier, because the foundation is set here.",
   },
   {
     index: "03",
     title: "Direction",
+    icon: "/graphics/process/direction.webp",
+    theme: "ink",
     headline: "Strategy points the way. Direction gives it shape.",
     body: "Strategy becomes shape: color and tone for a brand, structure and flow for a website, voice and rhythm for content. One question guides it all: what does this need to do for your customer?",
   },
   {
     index: "04",
     title: "Building Multiple Directions",
+    icon: "/graphics/process/options.webp",
+    theme: "paper",
     headline: "We build options, every time.",
     body: "You get several directions to choose from, each with clear reasoning: why it works and what it says about your business. Choosing a direction means choosing a strategy.",
   },
   {
     index: "05",
     title: "Feedback",
+    icon: "/graphics/process/feedback.webp",
+    theme: "accent",
     headline: "Your read on it matters more than ours.",
     body: "You know your business; we bring the craft. Your feedback shapes the work until it feels right.",
   },
   {
     index: "06",
     title: "Finalizing the System",
+    icon: "/graphics/process/system.webp",
+    theme: "ink",
     headline: "One direction. Every detail.",
     body: "The chosen direction becomes a complete system: identity, guidelines, website, or content plan, polished and ready to use.",
   },
   {
     index: "07",
     title: "Delivery",
+    icon: "/graphics/process/delivery.webp",
+    theme: "paper",
     headline: "Everything you need, handed over completely.",
     body: "Files, assets, guidelines, credentials: everything, organized and handed over. It's yours, all of it.",
   },
   {
     index: "08",
     title: "Ongoing Support",
+    icon: "/graphics/process/support.webp",
+    theme: "accent",
     headline: "Launch is a milestone in a longer story.",
     body: "Brands keep evolving after launch. We stay close for the fixes, refreshes, and whatever comes next.",
   },
-] as const;
+];
 
 export default function HowWeWorkPage() {
   return (
@@ -89,7 +106,7 @@ export default function HowWeWorkPage() {
       />
 
       {/* ── Intro ────────────────────────────────────────────── */}
-      <section className="container-x studio-grid py-24 md:py-36">
+      <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
         <SectionLabel>The process</SectionLabel>
         <div>
           <TextReveal
@@ -102,27 +119,12 @@ export default function HowWeWorkPage() {
               Here&rsquo;s how we get from first conversation to finished work.
             </p>
           </Reveal>
-
-          {/* ── Steps ─────────────────────────────────────────── */}
-          <ol className="mt-16 border-t border-ink md:mt-24">
-            {STEPS.map((step) => (
-              <li key={step.index} className="border-b border-ink">
-                <Reveal y={20} className="grid gap-4 py-10 md:grid-cols-[5rem_1fr] md:gap-8 md:py-14">
-                  <span className="font-hero text-4xl tracking-[-0.05em] text-ink/30 md:text-5xl">
-                    {step.index}
-                  </span>
-                  <div>
-                    <Tag>{step.title}</Tag>
-                    <h3 className="mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)]">{step.headline}</h3>
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/65 md:text-lg">
-                      {step.body}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
         </div>
+      </section>
+
+      {/* ── Steps: stacking cards ────────────────────────────── */}
+      <section aria-label="Our process, step by step" className="mx-auto max-w-[90rem] px-4 pb-24 md:px-6 md:pb-36">
+        <ProcessStack steps={STEPS} />
       </section>
 
       {/* ── Why work with us ─────────────────────────────────── */}

@@ -125,6 +125,26 @@
     }
   }
 
+  /* Idle bob for the 3D process icons */
+  .process-float {
+    animation: process-float 6s var(--ease-soft) infinite alternate;
+  }
+
+  @keyframes process-float {
+    from {
+      transform: translateY(-3%) rotate(-2deg);
+    }
+    to {
+      transform: translateY(3%) rotate(2deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-float {
+      animation: none;
+    }
+  }
+
   /* Link underline: slides in from left on hover */
   .link-slide {
     position: relative;
