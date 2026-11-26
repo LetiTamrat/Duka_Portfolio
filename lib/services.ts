@@ -17,6 +17,11 @@ export type Service = {
   items: readonly string[];
   /** Client quote; leave out until there's a real one. */
   quote?: { text: string; author: string };
+  /**
+   * Keywords matched (case-insensitive, partial) against project tags in the
+   * CMS, to show related work on the Services page.
+   */
+  projectKeywords: readonly string[];
 };
 
 export const SERVICES: readonly Service[] = [
@@ -36,6 +41,7 @@ export const SERVICES: readonly Service[] = [
       "Brand architecture",
     ],
     quote: { text: "Captured who we are perfectly. Duka really listened.", author: "Startup Garage" },
+    projectKeywords: ["brand strategy", "branding strategy", "strategy & brand", "positioning", "naming", "brand building"],
   },
   {
     id: "visual-identity-brand-systems",
@@ -56,6 +62,7 @@ export const SERVICES: readonly Service[] = [
       "Photography & imagery guidelines",
     ],
     quote: { text: "Iterated until it was perfect — couldn't be happier.", author: "Zemenay Tech" },
+    projectKeywords: ["visual identity", "brand identity", "brand guidelines", "logo", "design system"],
   },
   {
     id: "creative-direction-content",
@@ -76,6 +83,7 @@ export const SERVICES: readonly Service[] = [
       "Content performance analytics & reporting",
     ],
     quote: { text: "Helped us stand out in meaningful ways.", author: "Chewata Awaqi" },
+    projectKeywords: ["content", "social media", "campaign", "creative direction", "photography", "video"],
   },
   {
     id: "websites-ecommerce",
@@ -97,6 +105,7 @@ export const SERVICES: readonly Service[] = [
       "Ongoing site maintenance",
     ],
     quote: { text: "Fast, clean, and on point. Exactly what we needed.", author: "Dermit" },
+    projectKeywords: ["website", "web design", "web platform", "ui/ux", "ux/ui", "e-commerce", "ecommerce", "online store", "product catalog"],
   },
   {
     id: "software-business-systems",
@@ -112,6 +121,7 @@ export const SERVICES: readonly Service[] = [
       "System integration",
       "Ongoing support & maintenance",
     ],
+    projectKeywords: ["software", "erp", "crm", "web application", "automation", "inventory", "business system"],
   },
   {
     id: "digital-marketing-brand-management",
@@ -131,7 +141,23 @@ export const SERVICES: readonly Service[] = [
       "Ongoing strategic consulting",
     ],
     quote: { text: "Unique approach, result-focused every time.", author: "Invo Cash" },
+    projectKeywords: ["digital marketing", "performance marketing", "seo", "brand management", "brand support", "marketing"],
   },
 ];
 
 export const serviceHref = (service: Service) => `/services#${service.id}`;
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Projects whose tags match a service's keywords, in CMS order. */
+export function projectsForService<P extends { services: readonly string[] }>(
+  service: Service,
+  projects: readonly P[],
+): P[] {
+  // Whole words only, so "erp" doesn't match "enterprise".
+  const pattern = new RegExp(
+    `(^|[^a-z])(${service.projectKeywords.map(escapeRegExp).join("|")})($|[^a-z])`,
+    "i",
+  );
+  return projects.filter((project) => project.services.some((tag) => pattern.test(tag)));
+}
