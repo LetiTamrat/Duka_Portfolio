@@ -22,6 +22,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "01",
     title: "Discovery",
+    points: ["Kickoff call and business brief", "Goals, audience, and what success looks like", "A look at your current brand, site, and channels"],
     icon: "/graphics/process/discovery.webp",
     theme: "paper",
     headline: "We start with the right questions.",
@@ -30,6 +31,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "02",
     title: "Strategy & Research",
+    points: ["Market and competitor research", "Audience insights and buying triggers", "Positioning: where you can stand out"],
     icon: "/graphics/process/strategy.webp",
     theme: "accent",
     headline: "Ideas are easy. Insight is earned.",
@@ -38,6 +40,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "03",
     title: "Direction",
+    points: ["Moodboards and visual references", "Tone of voice and design principles", "Site structure and content flow"],
     icon: "/graphics/process/direction.webp",
     theme: "ink",
     headline: "Strategy points the way. Direction gives it shape.",
@@ -46,6 +49,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "04",
     title: "Building Multiple Directions",
+    points: ["Distinct creative concepts, side by side", "The reasoning behind every route", "A clear recommendation from our team"],
     icon: "/graphics/process/options.webp",
     theme: "paper",
     headline: "We build options, every time.",
@@ -54,6 +58,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "05",
     title: "Feedback",
+    points: ["Focused review sessions", "Consolidated, clear revision rounds", "Refinement until it feels right"],
     icon: "/graphics/process/feedback.webp",
     theme: "accent",
     headline: "Your read on it matters more than ours.",
@@ -62,6 +67,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "06",
     title: "Finalizing the System",
+    points: ["Full identity and asset library", "Brand guidelines your team can follow", "Production-ready website or content plan"],
     icon: "/graphics/process/system.webp",
     theme: "ink",
     headline: "One direction. Every detail.",
@@ -70,6 +76,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "07",
     title: "Delivery",
+    points: ["Organized source files and exports", "Credentials and access, handed over", "A walkthrough of how to use it all"],
     icon: "/graphics/process/delivery.webp",
     theme: "paper",
     headline: "Everything you need, handed over completely.",
@@ -78,6 +85,7 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "08",
     title: "Ongoing Support",
+    points: ["Fixes, updates, and maintenance", "Refreshes and new campaign assets", "A team on call as your business grows"],
     icon: "/graphics/process/support.webp",
     theme: "accent",
     headline: "Launch is a milestone in a longer story.",

@@ -17,15 +17,19 @@ export type ProcessStep = {
   title: string;
   headline: string;
   body: string;
+  /** Three concrete things that happen in this step. */
+  points: readonly string[];
   /** Pre-rendered 3D icon in /public. */
   icon: string;
   theme: ProcessTheme;
 };
 
-const THEMES: Record<ProcessTheme, { card: string; number: string; body: string }> = {
-  paper: { card: "bg-paper text-ink", number: "text-ink/10", body: "text-ink/65" },
-  accent: { card: "bg-accent text-ink", number: "text-ink/15", body: "text-ink/75" },
-  ink: { card: "bg-ink text-canvas", number: "text-canvas/15", body: "text-canvas/65" },
+type ThemeClasses = { card: string; number: string; body: string; rule: string; mark: string };
+
+const THEMES: Record<ProcessTheme, ThemeClasses> = {
+  paper: { card: "bg-paper text-ink", number: "text-ink/10", body: "text-ink/65", rule: "border-ink/10", mark: "text-accent" },
+  accent: { card: "bg-accent text-ink", number: "text-ink/15", body: "text-ink/75", rule: "border-ink/20", mark: "text-ink" },
+  ink: { card: "bg-ink text-canvas", number: "text-canvas/15", body: "text-canvas/65", rule: "border-canvas/15", mark: "text-accent" },
 };
 
 /**
@@ -132,13 +136,31 @@ function StackCard({ step, i, total, progress }: StackCardProps) {
         </div>
 
         {/* Copy */}
-        <div className="md:col-start-1 md:row-start-2 md:self-end">
-          <p className="max-w-xl font-display text-[clamp(1.3rem,2.1vw,1.85rem)] leading-tight">
-            {step.headline}
-          </p>
-          <p className={`mt-3 max-w-lg text-[15px] leading-relaxed md:mt-4 md:text-base ${theme.body}`}>
-            {step.body}
-          </p>
+        <div className="flex flex-col gap-6 md:col-start-1 md:row-start-2 md:justify-between md:gap-8 md:pt-8">
+          <div className="short-phone:hidden">
+            <p className="font-mono text-xs tracking-normal opacity-60 md:text-sm">(What happens)</p>
+            <ul className={`mt-3 max-w-md border-t ${theme.rule}`}>
+              {step.points.map((point) => (
+                <li
+                  key={point}
+                  className={`flex items-baseline gap-3 border-b py-2 text-[14px] leading-snug md:py-3 md:text-[15px] ${theme.rule}`}
+                >
+                  <span aria-hidden className={`font-display ${theme.mark}`}>
+                    +
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="max-w-xl font-display text-[clamp(1.3rem,2.1vw,1.85rem)] leading-tight">
+              {step.headline}
+            </p>
+            <p className={`mt-3 max-w-lg text-[15px] leading-relaxed md:mt-4 md:text-base ${theme.body}`}>
+              {step.body}
+            </p>
+          </div>
         </div>
 
         {/* Dims the card as the next one covers it. */}
