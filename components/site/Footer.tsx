@@ -9,7 +9,7 @@ const NAVIGATE = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "How We Work", href: "/how-we-work" },
-  { label: "Services", href: "/services" },
+  { label: "Solutions", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -33,10 +33,15 @@ export async function Footer() {
               Contact
             </PillLink>
           </div>
-          <p className="max-w-4xl font-hero text-[clamp(2.4rem,6vw,5.5rem)] leading-[1] tracking-[-0.05em]">
-            We&rsquo;re <em className="text-accent">different</em>,<br />
-            you should be too.
-          </p>
+          <div>
+            <p className="max-w-4xl font-hero text-[clamp(2.4rem,6vw,5.5rem)] leading-[1] tracking-[-0.05em]">
+              Built to help your business <em className="text-accent">grow</em>.
+            </p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-canvas/65 md:mt-8">
+              Smart digital systems, clear market positioning, and steady customer growth, all working
+              together toward your goals.
+            </p>
+          </div>
         </div>
 
         {/* Band 2 — contact / navigate / services */}
@@ -53,6 +58,7 @@ export async function Footer() {
                     </a>
                   </li>
                 ))}
+                <li className="font-display text-canvas/70">Addis Ababa, Ethiopia</li>
               </ul>
             </div>
 
@@ -70,7 +76,7 @@ export async function Footer() {
             </nav>
 
             <div>
-              <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Services)</h2>
+              <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Solutions)</h2>
               <ul className="flex flex-col gap-2.5">
                 {SERVICES.map((service) => (
                   <li key={service.id}>
@@ -86,7 +92,7 @@ export async function Footer() {
 
         {/* Band 3 — legal + socials */}
         <div className="mt-20 flex flex-col gap-4 border-t border-canvas/15 pt-6 font-mono text-xs text-canvas/55 sm:flex-row sm:items-center sm:gap-12 md:mt-28">
-          <p>&copy; 2026 Duka Branding Agency. All rights reserved.</p>
+          <p>&copy; 2026 Duka. All rights reserved.</p>
           <ul className="flex gap-6">
             {contact.socials.map((s) => (
               <li key={s.label}>

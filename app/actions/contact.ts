@@ -1,6 +1,7 @@
 "use server";
 
 import { getContact } from "@/lib/cms/api";
+import { CONTACT_GOALS } from "@/lib/content";
 import { findEmailProblem } from "@/lib/email-check";
 
 export type ContactField = "name" | "email" | "company" | "phone" | "website" | "message";
@@ -9,6 +10,8 @@ export type ContactFormState = {
   status: "idle" | "success" | "error";
   /** What the visitor typed, so a failed send never makes them retype it. */
   values?: Partial<Record<ContactField, string>>;
+  /** Ticked "What are you looking to achieve?" boxes, kept for the same reason. */
+  goals?: string[];
   errors?: Partial<Record<ContactField, string>>;
   /** Shown above the submit button when the send itself fails. */
   message?: string;
@@ -20,8 +23,8 @@ const MAX_LENGTH: Record<ContactField, number> = {
   company: 160,
   phone: 40,
   website: 300,
-  // All fields together must fit Telegram's 4,096-character message limit.
-  message: 3000,
+  // All fields together, ticked goals included, must fit Telegram's 4,096-character message limit.
+  message: 2700,
 };
 
 /** Resend's shared sender works without a verified domain. Set CONTACT_FROM_EMAIL once duka.agency is verified. */
@@ -108,14 +111,17 @@ export async function sendContactMessage(
     website: readField(form, "website"),
     message: readField(form, "message"),
   };
+  // Only the known options, so the field can't be used to pad the message.
+  const ticked = new Set(form.getAll("goals").map(String));
+  const goals = CONTACT_GOALS.filter((goal) => ticked.has(goal));
 
   const errors: ContactFormState["errors"] = {};
   if (!values.name) errors.name = "Please add your name.";
   const emailProblem = await findEmailProblem(values.email);
   if (emailProblem) errors.email = emailProblem;
   if (!isPhoneNumber(values.phone)) errors.phone = "Please add a valid phone number.";
-  if (!values.message) errors.message = "Please tell us about your project.";
-  if (Object.keys(errors).length > 0) return { status: "error", values, errors };
+  if (!values.message) errors.message = "Please tell us about your goals.";
+  if (Object.keys(errors).length > 0) return { status: "error", values, goals, errors };
 
   const { email: inbox } = await getContact();
 
@@ -125,6 +131,7 @@ export async function sendContactMessage(
     values.company && `Company: ${values.company}`,
     `Phone: ${values.phone}`,
     values.website && `Website: ${values.website}`,
+    goals.length > 0 && `Looking to achieve: ${goals.join(", ")}`,
   ].filter(Boolean);
   const body = `${details.join("\n")}\n\n${values.message}`;
   const subject = `New website enquiry from ${values.name}`;
@@ -138,6 +145,7 @@ export async function sendContactMessage(
     return {
       status: "error",
       values,
+      goals,
       message: `We couldn't send your message. Please email us at ${inbox}.`,
     };
   }

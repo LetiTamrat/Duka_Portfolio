@@ -6,15 +6,15 @@ import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
-import { SectionLabel } from "@/components/site/ui";
+import { GridGutter } from "@/components/site/ui";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
 import { getProjects } from "@/lib/cms/api";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
-  title: "Branding & Web Design Portfolio",
+  title: "Client Results & Case Studies",
   description:
-    "Selected branding, website, and content projects by Duka for businesses like Startup Garage, Dermit, and Ibex Gaming. Strategy-led work built to last.",
+    "See how Duka helps businesses across coffee, agribusiness, healthcare, consulting, and entertainment modernize digitally, sharpen market presence, and grow.",
   path: "/work",
 };
 
@@ -40,26 +40,29 @@ export default async function WorkPage() {
       />
       <PageHero
         variant="work"
-        eyebrow="Selected branding & web design work"
         lines={[
-          { text: "A handful of the businesses", mark: "*" },
-          { text: "we've helped get", mark: "#" },
-          { text: "somewhere real.", mark: "™" },
+          { text: "Real businesses.", mark: "*" },
+          { text: "Practical solutions.", mark: "#" },
+          { text: "Measurable forward momentum.", mark: "™" },
         ]}
-        cta={{ label: "See the projects", href: "#projects" }}
+        sub="See how we've partnered with companies across industries to modernize their digital platforms, sharpen how they compete, and strengthen customer engagement."
+        cta={{ label: "Explore Projects", href: "#projects" }}
       />
 
       {/* ── Intro + stats ────────────────────────────────────── */}
       <section className="container-x studio-grid py-24 md:py-36">
-        <SectionLabel>Our work</SectionLabel>
+        <GridGutter />
         <div>
           <TextReveal
             as="h2"
-            text="A brand that needed a spine. A website that stopped pulling its weight. Different asks, same first move: understand the business, then build to last."
+            text="A fast-growing agribusiness needing a discoverable digital storefront. A specialty coffee producer preparing to stand out on retail shelves. A healthcare venture getting investor-ready."
             className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
           />
           <Reveal delay={0.15} className="mt-6">
-            <p className="text-lg text-ink/65">That shows up on every page here.</p>
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+              Different industries, different objectives, same starting move: understand the business
+              deeply, then build solutions designed to last.
+            </p>
           </Reveal>
 
           {STATS.length > 0 && (
@@ -82,8 +85,7 @@ export default async function WorkPage() {
 
       {/* ── Project wall ─────────────────────────────────────── */}
       <section id="projects" className="scroll-mt-20 pb-24 md:pb-36">
-        <div className="container-x mb-10 flex items-end justify-between gap-6 md:mb-14">
-          <SectionLabel>Projects</SectionLabel>
+        <div className="container-x mb-10 flex items-end justify-end gap-6 md:mb-14">
           <p className="font-mono text-xs text-ink/55">
             ({String(projects.length).padStart(2, "0")})
           </p>
@@ -96,12 +98,13 @@ export default async function WorkPage() {
       {/* ── Ongoing support interlude ────────────────────────── */}
       <section className="bg-accent text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
-          <p className="font-mono text-sm">(After launch)</p>
+          <GridGutter />
           <Reveal>
             <p className="max-w-4xl font-hero text-[clamp(1.9rem,4vw,3.5rem)] leading-[1.05] tracking-[-0.04em]">
-              &ldquo;Finishing is just the beginning. Every project above kept
-              moving after it shipped: new templates, new content, small
-              fixes, steady check-ins. Brands keep evolving. So do we.&rdquo;
+              &ldquo;Shipping is only step one. Every company above kept evolving
+              after launch: new campaigns, technical refinements, fresh
+              storytelling, and steady strategic check-ins. Your business
+              doesn&rsquo;t stand still, and neither do we.&rdquo;
             </p>
           </Reveal>
         </div>
@@ -109,7 +112,10 @@ export default async function WorkPage() {
 
       <Testimonials />
 
-      <CtaSection headline="Want results like these? Get in touch." />
+      <CtaSection
+        headline="Ready to build results like these for your business?"
+        sub="Tell us what you're looking to solve or scale, and we'll show you how we can help."
+      />
     </>
   );
 }

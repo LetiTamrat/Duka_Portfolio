@@ -68,7 +68,7 @@ export const CLIENTS_QUERY = defineQuery(`*[_type == "client" && defined(logo.as
   | order(coalesce(order, 999) asc, name asc){ _id, name, website, "logo": logo${IMG} }`);
 
 export const TEAM_QUERY = defineQuery(`*[_type == "teamMember"]
-  | order(coalesce(order, 999) asc, name asc){ _id, name, role, "photo": photo${IMG} }`);
+  | order(coalesce(order, 999) asc, name asc){ _id, name, role, group, "photo": photo${IMG} }`);
 
 export const CONTACT_QUERY = defineQuery(`*[_type == "contactPage" && _id == "contactPage"][0]{
   introHeading, introSub, directHeading, directBody, phones, email, socials[]{ label, url }

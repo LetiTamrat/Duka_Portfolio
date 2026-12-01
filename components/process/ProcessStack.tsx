@@ -49,7 +49,7 @@ function ProcessCardContent({ step, i }: { step: ProcessStep; i: number }) {
           <span className="font-mono text-xs tracking-normal opacity-60 md:text-sm">
             (Step {step.index})
           </span>
-          <h3 className="mt-3 font-hero text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[0.95] tracking-[-0.045em] md:mt-4">
+          <h3 className="mt-3 max-w-2xl font-hero text-[clamp(2.1rem,4.4vw,4.25rem)] leading-[0.95] tracking-[-0.045em] md:mt-4">
             {step.title}
           </h3>
         </div>

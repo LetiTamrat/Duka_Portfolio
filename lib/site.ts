@@ -1,16 +1,19 @@
 /** Site-wide identity used by metadata, the sitemap, and structured data. */
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://duka.agency").replace(/\/$/, "");
-export const SITE_NAME = "Duka Branding Agency";
+export const SITE_NAME = "Duka";
+
+/** What Duka is, in one line: shown next to the name where there's room. */
+export const SITE_DESCRIPTOR = "Business Growth & Digital Solutions Partner | Addis Ababa, Ethiopia";
 
 /** Other names people search for; helps Google tell Duka from unrelated "Duka" brands. */
-export const SITE_ALTERNATE_NAMES = ["Duka", "Duka Creatives"];
+export const SITE_ALTERNATE_NAMES = ["Duka Creatives", "Duka Branding Agency"];
 
-/** Home page title: the brand leads, since "| Duka Branding Agency" after "…Agency" would repeat itself. */
-export const SITE_TITLE = `${SITE_NAME} | Branding & Web Design in Addis Ababa`;
+/** Home page title: the brand leads, so the " | Duka" suffix isn't added. */
+export const SITE_TITLE = `${SITE_NAME} | Digital Systems, Market Positioning & Customer Growth Partner`;
 
 export const SITE_DESCRIPTION =
-  "Duka is an independent branding, creative, and digital solutions agency in Addis Ababa, Ethiopia. We build brands, websites, and software that help businesses grow.";
+  "Duka helps businesses achieve their goals through custom business systems, high-converting web platforms, distinctive market positioning, and customer acquisition in Addis Ababa and beyond.";
 
 export const SITE_CITY = "Addis Ababa";
 /** ISO 3166 country code. */

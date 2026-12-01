@@ -46,8 +46,8 @@ function projectTitle(project: Project) {
 }
 
 function projectDescription(project: Project) {
-  const work = project.services.join(", ") || "Branding and web design";
-  const context = `${work} for ${project.client?.name ?? project.title} by Duka, a strategy-led branding and web design agency.`;
+  const work = project.services.join(", ") || "Digital systems and market positioning";
+  const context = `${work} for ${project.client?.name ?? project.title} by Duka, a business growth and digital solutions partner in Addis Ababa.`;
   return project.summary ? `${project.summary} ${context}` : context;
 }
 

@@ -29,6 +29,8 @@ export type TeamMember = {
   _id: string;
   name: string;
   role: string;
+  /** About page group: one of TEAM_GROUPS' ids. */
+  group?: string;
   photo?: CmsImage;
 };
 

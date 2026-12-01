@@ -43,6 +43,14 @@ export function SectionLabel({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Empty left column of a `.studio-grid` row, so the content keeps its place
+ * in the wide right column on desktop. Collapses on smaller screens.
+ */
+export function GridGutter() {
+  return <div aria-hidden className="hidden lg:block" />;
+}
+
 /** Black (or inverted) chip for categories and service items. */
 export function Tag({
   children,

@@ -5,18 +5,18 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { SectionLabel, Tag } from "@/components/site/ui";
+import { GridGutter, Tag } from "@/components/site/ui";
 import { breadcrumbSchema, pageMetadata, providerRef, webPageSchema } from "@/lib/seo";
 import { ProjectFan } from "@/components/work/ProjectFan";
 import { getProjects } from "@/lib/cms/api";
-import { projectsForService, SERVICES } from "@/lib/services";
+import { PILLARS, projectsForService, SERVICES } from "@/lib/services";
 import { STACK_LAYOUT, STACK_THEMES, stackTheme } from "@/lib/stack";
 import { absoluteUrl } from "@/lib/site";
 
 const PAGE = {
-  title: "Branding, Web & Software Services",
+  title: "Business Solutions: Systems, Web, Positioning & Growth",
   description:
-    "Brand strategy, visual identity, campaigns and content, websites and e-commerce, custom software, ERP and CRM, and digital marketing from one team in Addis Ababa.",
+    "Explore Duka's six core capabilities: custom business systems, web platforms & e-commerce, market positioning, visual systems, audience storytelling, and customer acquisition.",
   path: "/services",
 };
 
@@ -34,7 +34,7 @@ export default async function ServicesPage() {
           ...SERVICES.map((service) => ({
             "@type": "Service",
             name: service.name,
-            description: service.body,
+            description: `${service.outcome} ${service.body}`,
             url: absoluteUrl(`${PAGE.path}#${service.id}`),
             provider: providerRef,
             hasOfferCatalog: {
@@ -50,21 +50,22 @@ export default async function ServicesPage() {
       />
       <PageHero
         variant="services"
-        eyebrow="Branding, creative & digital services"
         lines={[
-          { text: "A brand is a business", mark: "*" },
-          { text: "built for the", mark: "#" },
-          { text: "years ahead.", mark: "™" },
+          { text: "Practical systems,", mark: "*" },
+          { text: "clear positioning, and", mark: "#" },
+          { text: "steady customer growth,", mark: "+" },
+          { text: "built for the years ahead.", mark: "™" },
         ]}
-        cta={{ label: "Start a project", href: "#form" }}
+        sub="We help organizations streamline operations, command authority in their market, and turn audience attention into measurable revenue."
+        cta={{ label: "Discuss Your Goals", href: "#form" }}
       />
 
       {/* ── Intro ────────────────────────────────────────────── */}
       <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
-        <SectionLabel>Our approach</SectionLabel>
+        <GridGutter />
         <TextReveal
           as="h2"
-          text="Our approach as a leading marketing and branding agency combines strategy, creative design, innovative technology, and performance marketing. We collaborate with our clients to build strong foundations, accelerate growth, and exceed goals."
+          text="Companies don't invest in systems, visual identity, or campaigns for their own sake. They invest in efficiency, credibility, and sustainable growth. Our integrated approach unites commercial strategy, tailored technology, distinctive visual craft, and audience growth so your business builds strong foundations today and scales smoothly tomorrow."
           stagger={0.02}
           className="max-w-4xl text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.3]"
         />
@@ -77,13 +78,14 @@ export default async function ServicesPage() {
             const themeKey = stackTheme(i);
             const theme = STACK_THEMES[themeKey];
             const number = String(i + 1).padStart(2, "0");
+            const pillar = PILLARS.find((p) => p.id === service.pillar);
             return (
               <StackCard key={service.id} index={i} theme={themeKey} className={STACK_LAYOUT}>
                 {/* Title */}
                 <div className="flex items-start justify-between gap-6">
                   <div>
                     <span className="font-mono text-xs tracking-normal opacity-60 md:text-sm">
-                      (Service {number})
+                      ({number}){pillar && ` · ${pillar.name}`}
                     </span>
                     <h2 className="mt-3 max-w-2xl font-hero text-[clamp(2.1rem,4.4vw,4.25rem)] leading-[0.95] tracking-[-0.045em] md:mt-4">
                       {service.name}
@@ -106,9 +108,14 @@ export default async function ServicesPage() {
 
                 {/* Copy */}
                 <div className="flex flex-col gap-5 md:col-start-1 md:row-start-2 md:justify-between md:gap-8 md:pt-6">
-                  <p className={`max-w-xl text-[15px] leading-relaxed md:text-lg ${theme.body}`}>
-                    {service.body}
-                  </p>
+                  <div>
+                    <p className="max-w-xl font-display text-[clamp(1.15rem,1.8vw,1.5rem)] leading-tight">
+                      {service.outcome}
+                    </p>
+                    <p className={`mt-3 max-w-xl text-[15px] leading-relaxed md:text-base ${theme.body}`}>
+                      {service.body}
+                    </p>
+                  </div>
 
                   <div>
                     <p className="font-mono text-xs tracking-normal opacity-60 md:text-sm">
@@ -153,7 +160,10 @@ export default async function ServicesPage() {
         </StackCards>
       </section>
 
-      <CtaSection headline="Tell us what you need. We'll handle the rest." />
+      <CtaSection
+        headline="Not sure which combination of systems, positioning, or growth work you need first?"
+        sub="Tell us the business outcome you're aiming for. We'll help you pinpoint the highest-impact starting point and build a clear roadmap around it."
+      />
     </>
   );
 }

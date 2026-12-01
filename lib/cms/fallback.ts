@@ -1,7 +1,6 @@
 /**
  * Built-in content used until Sanity is connected (no project ID in env).
- * Mirrors "Duka Website Copy — Final.md"; the seed script pushes this same
- * content into Sanity so the CMS starts from what's live today.
+ * Copy follows "Duka: Complete Website Content Restructure & Copy Refresh".
  */
 import { CLIENT_LOGOS } from "@/lib/content";
 
@@ -26,16 +25,17 @@ const clientNamed = (name: string) => {
 };
 
 export const FALLBACK_TEAM: TeamMember[] = [
-  { name: "Leti Tamrat", role: "Creative Director", file: "LETI" },
-  { name: "Thomas Tolossa", role: "Operations Manager", file: "THOMAS" },
-  { name: "Tsion Birhanu", role: "Senior Product Designer", file: "TSION" },
-  { name: "Dagmawit Negash", role: "Lead Developer", file: "DAGMAWIT" },
-  { name: "Sofoniyas Daniel", role: "Senior Graphics Designer", file: "SOFONIAS" },
-  { name: "Arsema Fikreyohanes", role: "Digital Marketer", file: "ARSEMA" },
+  { name: "Leti Tamrat", role: "CEO & Creative Director", group: "leadership", file: "LETI" },
+  { name: "Thomas Tolossa", role: "COO", group: "leadership", file: "THOMAS" },
+  { name: "Dagmawit Negash", role: "Lead Developer", group: "technology", file: "DAGMAWIT" },
+  { name: "Tsion Birhanu", role: "Senior Product Designer", group: "technology", file: "TSION" },
+  { name: "Sofoniyas Daniel", role: "Senior Graphics Designer", group: "growth", file: "SOFONIAS" },
+  { name: "Arsema Fikreyohanes", role: "Content Creator", group: "growth", file: "ARSEMA" },
 ].map((m) => ({
   _id: `team-${slugify(m.name)}`,
   name: m.name,
   role: m.role,
+  group: m.group,
   photo: { src: `/team/${m.file}.png`, width: 1080, height: 1440, alt: m.name },
 }));
 
@@ -85,25 +85,23 @@ export const FALLBACK_PROJECTS: Project[] = PROJECT_SEED.map((p) => ({
 }));
 
 export const FALLBACK_HOME: HomeContent = {
-  highlightsHeading: "Selected work.",
+  highlightsHeading: "Businesses we've helped move forward.",
   highlights: FALLBACK_PROJECTS.slice(0, 5),
-  aboutHeading: "We're here to help you win for years.",
+  aboutHeading: "We're here to help your business win for years.",
   aboutBody:
-    "Every business comes to us with a goal: something they've built, believe in, and want to grow. Our job is to get them there.",
+    "Every business comes to us with a goal: streamlining operations, launching a new product, earning stronger market trust, or scaling what they've already built. Our multidisciplinary team of strategists, software engineers, designers, and growth specialists exists for one purpose: getting you there.",
 };
 
 export const FALLBACK_CONTACT: ContactInfo = {
-  introHeading:
-    "Maybe it's a brand that needs a foundation strong enough to build years on. Maybe it's a website that needs to carry real weight. Maybe it's a content system built to compound.",
-  introSub: "Tell us what you're building. We'll help you win it.",
-  directHeading: "Direct access, every time.",
-  directBody:
-    "Call, message, or email us directly. You'll always reach the people actually doing the work.",
-  phones: ["+251 905 093 496", "+251 943 195 220"],
+  introHeading: "Tell us what your business needs next.",
+  introSub:
+    "Maybe you need tailored systems to run daily operations cleanly. Maybe you need a fast web platform or online store built to convert. Maybe it's time to sharpen how your company competes visually, or build a consistent engine for audience engagement and new customer acquisition.\n\nWhatever stage you're at, tell us where you want to go. We'll help you build the strategy and execution to get there.",
+  directHeading: "Speak directly with the people solving the problem.",
+  directBody: "No layers of red tape. Call, message, or email us directly to start a practical conversation with our team.",
+  phones: ["+251 905 093 496", "+251 986 549 095"],
   email: "duka.creativess@gmail.com",
-  // TODO: real profile URLs pending from Duka.
   socials: [
-    { label: "Telegram", url: "#" },
-    { label: "Instagram", url: "#" },
+    { label: "Instagram", url: "https://www.instagram.com/duka.creatives/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/duka-creatives/" },
   ],
 };

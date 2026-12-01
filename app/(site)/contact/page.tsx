@@ -5,18 +5,25 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { ArrowUpRight, SectionLabel } from "@/components/site/ui";
+import { ArrowUpRight, GridGutter } from "@/components/site/ui";
 import { getContact, telHref } from "@/lib/cms/api";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
-  title: "Start a Branding or Website Project",
+  title: "Contact Duka | Let's Achieve Your Business Goals",
   description:
-    "Every project starts with a conversation. Call, message, or email Duka to talk about your brand, website, or content, and reach the people doing the work.",
+    "Ready to streamline operations with custom systems, launch a web platform, sharpen how your company competes, or accelerate customer acquisition? Talk directly with the team that does the work.",
   path: "/contact",
 };
 
-export const metadata: Metadata = pageMetadata(PAGE);
+export const metadata: Metadata = pageMetadata({ ...PAGE, absoluteTitle: true });
+
+/** CMS text split into paragraphs on blank lines. */
+const paragraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
 const ROW = "grid gap-3 border-b border-ink py-7 md:grid-cols-[10rem_1fr] md:gap-8 md:py-9";
 const ROW_LABEL = "font-mono text-xs uppercase text-ink/55 md:pt-3";
@@ -36,18 +43,18 @@ export default async function ContactPage() {
       />
       <PageHero
         variant="contact"
-        eyebrow="Contact Duka"
         lines={[
-          { text: "Every project starts", mark: "*" },
-          { text: "with a conversation.", mark: "#" },
-          { text: "This is where you start it.", mark: "™" },
+          { text: "Every business", mark: "*" },
+          { text: "breakthrough starts with", mark: "#" },
+          { text: "the right conversation.", mark: "™" },
         ]}
-        cta={{ label: "Let's talk", href: "#form" }}
+        sub="Let's talk about your goals and how smarter digital systems, sharper market positioning, and steady customer growth can help you reach them faster."
+        cta={{ label: "Start the Conversation", href: "#form" }}
       />
 
       {/* ── Intro ────────────────────────────────────────────── */}
       <section className="container-x studio-grid py-24 md:py-36">
-        <SectionLabel>Say hello</SectionLabel>
+        <GridGutter />
         <div>
           <TextReveal
             as="h2"
@@ -55,8 +62,10 @@ export default async function ContactPage() {
             stagger={0.03}
             className="max-w-3xl text-[clamp(1.75rem,3vw,2.5rem)]"
           />
-          <Reveal delay={0.15} className="mt-8">
-            <p className="text-lg text-ink/65">{contact.introSub}</p>
+          <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
+            {paragraphs(contact.introSub).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </Reveal>
         </div>
       </section>
@@ -64,8 +73,7 @@ export default async function ContactPage() {
       {/* ── Contact details ──────────────────────────────────── */}
       <section className="container-x studio-grid pb-24 md:pb-36">
         <div>
-          <SectionLabel>Direct access</SectionLabel>
-          <Reveal delay={0.1} className="mt-6">
+          <Reveal delay={0.1}>
             <p className="max-w-[16rem] text-[15px] leading-relaxed text-ink/60">{contact.directBody}</p>
           </Reveal>
         </div>
@@ -120,7 +128,12 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <CtaSection headline="Send us a message." />
+      <CtaSection
+        headline="Share your goals with us."
+        sub="Fill out the details below and our team will respond promptly to schedule a discovery conversation."
+        messageLabel="Tell us about your business goals and timeline"
+        showGoals
+      />
     </>
   );
 }

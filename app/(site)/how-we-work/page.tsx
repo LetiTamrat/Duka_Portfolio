@@ -6,13 +6,13 @@ import { ProcessStack, type ProcessStep } from "@/components/process/ProcessStac
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { PillLink, SectionLabel } from "@/components/site/ui";
+import { GridGutter, PillLink } from "@/components/site/ui";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
-  title: "Our Branding & Web Design Process",
+  title: "How We Work | Our Business-First Delivery Process",
   description:
-    "How Duka works: eight steps from discovery and research to direction, delivery, and ongoing support, whether you need a brand, a website, or a content system.",
+    "From discovery and market research to custom systems, visual identity, launch, and ongoing optimization. See how Duka turns business goals into measurable results.",
   path: "/how-we-work",
 };
 
@@ -22,74 +22,106 @@ const STEPS: readonly ProcessStep[] = [
   {
     index: "01",
     title: "Discovery",
-    points: ["Kickoff call and business brief", "Goals, audience, and what success looks like", "A look at your current brand, site, and channels"],
+    points: [
+      "Kickoff call and business brief",
+      "Revenue targets, ideal customers, and operational friction",
+      "A review of your current systems, presence, and channels",
+    ],
     icon: "/graphics/process/discovery.webp",
     theme: "paper",
-    headline: "We start with the right questions.",
-    body: "We start by learning your business: goals, customers, challenges, and what you've already tried. Every brief is built around the business you actually run.",
+    headline: "We start by understanding your business, not just your brief.",
+    body: "We study your business model, revenue targets, operational friction, ideal customers, and what you've already tried. Every recommendation is grounded in the realities of the company you actually run.",
   },
   {
     index: "02",
     title: "Strategy & Research",
-    points: ["Market and competitor research", "Audience insights and buying triggers", "Positioning: where you can stand out"],
+    points: [
+      "Market and competitor research",
+      "Audience behavior and buying triggers",
+      "Technical and positioning gaps to close",
+    ],
     icon: "/graphics/process/strategy.webp",
     theme: "accent",
-    headline: "Ideas are easy. Insight is earned.",
-    body: "We study your market, competitors, and audience to find where you can stand out. Every decision after this gets easier, because the foundation is set here.",
+    headline: "Informed decisions outperform guesswork.",
+    body: "We examine your market, competitors, audience behavior, and technical or positioning gaps to uncover where you can gain an advantage. With a sharp foundation in place, every decision that follows moves faster and delivers stronger ROI.",
   },
   {
     index: "03",
-    title: "Direction",
-    points: ["Moodboards and visual references", "Tone of voice and design principles", "Site structure and content flow"],
+    title: "Blueprint & Direction",
+    points: [
+      "Architecture and user flows for systems and platforms",
+      "Positioning, visual language, and messaging",
+      "Channel plans and campaign angles",
+    ],
     icon: "/graphics/process/direction.webp",
     theme: "ink",
-    headline: "Strategy points the way. Direction gives it shape.",
-    body: "Strategy becomes shape: color and tone for a brand, structure and flow for a website, voice and rhythm for content. One question guides it all: what does this need to do for your customer?",
+    headline: "Turning insight into a clear, actionable plan.",
+    body: "Strategy takes tangible shape: architecture and user flows for business systems and web platforms; positioning, visual language, and messaging for company presentation; channel plans and campaign angles for audience growth. Everything answers one question: how does this help customers choose you and your team operate better?",
   },
   {
     index: "04",
-    title: "Building Multiple Directions",
-    points: ["Distinct creative concepts, side by side", "The reasoning behind every route", "A clear recommendation from our team"],
+    title: "Concepts, Prototypes & Options",
+    points: [
+      "Interactive prototypes and technical blueprints",
+      "Visual concepts and campaign strategies, side by side",
+      "The business reasoning behind every route",
+    ],
     icon: "/graphics/process/options.webp",
     theme: "paper",
-    headline: "We build options, every time.",
-    body: "You get several directions to choose from, each with clear reasoning: why it works and what it says about your business. Choosing a direction means choosing a strategy.",
+    headline: "Clear choices backed by clear reasoning.",
+    body: "Rather than asking you to guess, we present well-reasoned directions (interactive prototypes, technical blueprints, visual concepts, or campaign strategies), explaining why each approach supports your business goals.",
   },
   {
     index: "05",
-    title: "Feedback",
-    points: ["Focused review sessions", "Consolidated, clear revision rounds", "Refinement until it feels right"],
+    title: "Collaborative Refinement",
+    points: [
+      "Focused review sessions",
+      "Consolidated, clear feedback rounds",
+      "Refinement until it meets your standards",
+    ],
     icon: "/graphics/process/feedback.webp",
     theme: "accent",
-    headline: "Your read on it matters more than ours.",
-    body: "You know your business; we bring the craft. Your feedback shapes the work until it feels right.",
+    headline: "Your industry knowledge meets our craft.",
+    body: "You know your customers and operations better than anyone; we bring specialized execution across engineering, design, and growth. Focused feedback rounds ensure every feature, visual detail, and message meets your standards.",
   },
   {
     index: "06",
-    title: "Finalizing the System",
-    points: ["Full identity and asset library", "Brand guidelines your team can follow", "Production-ready website or content plan"],
+    title: "Full System Build & Production",
+    points: [
+      "Tested software and web platforms",
+      "Complete visual guidelines and design kits",
+      "Launch-ready campaigns and editorial engines",
+    ],
     icon: "/graphics/process/system.webp",
     theme: "ink",
-    headline: "One direction. Every detail.",
-    body: "The chosen direction becomes a complete system: identity, guidelines, website, or content plan, polished and ready to use.",
+    headline: "One aligned direction, built to perform.",
+    body: "The chosen direction becomes a complete, production-ready system: tested software or web platforms, comprehensive visual guidelines and design kits, or launch-ready campaigns and editorial engines.",
   },
   {
     index: "07",
-    title: "Delivery",
-    points: ["Organized source files and exports", "Credentials and access, handed over", "A walkthrough of how to use it all"],
+    title: "Launch, Onboarding & Handover",
+    points: [
+      "Smooth deployment and performance checks",
+      "Source code, credentials, and design libraries handed over",
+      "Documentation and team walkthroughs",
+    ],
     icon: "/graphics/process/delivery.webp",
     theme: "paper",
-    headline: "Everything you need, handed over completely.",
-    body: "Files, assets, guidelines, credentials: everything, organized and handed over. It's yours, all of it.",
+    headline: "Everything deployed, documented, and owned by you.",
+    body: "We manage smooth deployment, performance checks, and complete handover of source code, credentials, design libraries, documentation, and team walkthroughs, so your organization operates with total ownership and confidence.",
   },
   {
     index: "08",
-    title: "Ongoing Support",
-    points: ["Fixes, updates, and maintenance", "Refreshes and new campaign assets", "A team on call as your business grows"],
+    title: "Ongoing Optimization & Growth",
+    points: [
+      "Technical maintenance and performance tracking",
+      "Fresh storytelling and campaign assets",
+      "Strategic advisory as your business grows",
+    ],
     icon: "/graphics/process/support.webp",
     theme: "accent",
-    headline: "Launch is a milestone in a longer story.",
-    body: "Brands keep evolving after launch. We stay close for the fixes, refreshes, and whatever comes next.",
+    headline: "Launch is where business impact begins.",
+    body: "Markets evolve and ambitious companies keep moving. We stay close after go-live with technical maintenance, performance tracking, fresh storytelling, and strategic advisory to keep your momentum growing.",
   },
 ];
 
@@ -104,27 +136,29 @@ export default function HowWeWorkPage() {
       />
       <PageHero
         variant="how-we-work"
-        eyebrow="How we work: our branding & web design process"
         lines={[
-          { text: "Every project", mark: "*" },
-          { text: "is different.", mark: "#" },
-          { text: "The goal stays the same.", mark: "™" },
+          { text: "Every business challenge", mark: "*" },
+          { text: "is different. Our commitment", mark: "#" },
+          { text: "to results stays the same.", mark: "™" },
         ]}
-        cta={{ label: "See our work", href: "/work" }}
+        sub="Whether we're building internal business systems, launching an online storefront, sharpening how your company shows up in the market, or accelerating customer demand, we follow a disciplined process built around measurable outcomes."
+        cta={{ label: "See Client Results", href: "/work" }}
       />
 
       {/* ── Intro ────────────────────────────────────────────── */}
       <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
-        <SectionLabel>The process</SectionLabel>
+        <GridGutter />
         <div>
           <TextReveal
             as="h2"
-            text="A brand, a website, or a content system. The goal is the same: your business, moving forward."
+            text="From business objective to working solution."
             className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
           />
           <Reveal delay={0.15} className="mt-6">
             <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-              Here&rsquo;s how we get from first conversation to finished work.
+              Custom systems, a high-converting web platform, a cohesive visual identity, or an
+              audience growth engine. Each follows the same structured path from discovery to
+              lasting commercial impact.
             </p>
           </Reveal>
         </div>
@@ -140,28 +174,31 @@ export default function HowWeWorkPage() {
         <div className="container-x studio-grid py-24 md:py-36">
           <div>
             <PillLink href="/services" tone="light">
-              Our services
+              Our Solutions
             </PillLink>
           </div>
           <div>
             <TextReveal
               as="h2"
-              text="Built around your business."
-              className="text-[clamp(2rem,3.4vw,2.75rem)]"
+              text="Built around your business, from internal infrastructure to market demand."
+              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
             />
             <Reveal delay={0.15} className="mt-8">
               <p className="max-w-2xl text-lg leading-relaxed text-canvas/70">
-                We start with strategy, so every decision has a reason. We work
-                across brand, web, and content, whatever your business needs.
-                And we stay on after launch, because{" "}
-                <em className="text-accent">real growth continues well beyond it.</em>
+                Because engineering, market positioning, visual design, and customer acquisition
+                live under one roof at Duka, <em className="text-accent">nothing gets lost between vendors.</em>{" "}
+                Your systems support a smoother customer experience, your visual presence elevates
+                perceived value, and your audience outreach drives sustained growth.
               </p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <CtaSection headline="Ready to start? Tell us about your project." />
+      <CtaSection
+        headline="Have a business goal in mind? Let's map out the first step."
+        sub="Tell us what you're aiming to launch, fix, or scale, and we'll walk you through a clear plan to get there."
+      />
     </>
   );
 }

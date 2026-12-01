@@ -4,7 +4,7 @@ import { PillLink } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page doesn't exist. Find your way back to Duka's services and work.",
+  description: "This page doesn't exist. Find your way back to Duka's solutions and work.",
 };
 
 export default function NotFound() {
@@ -19,7 +19,7 @@ export default function NotFound() {
           Home
         </PillLink>
         <PillLink href="/services" tone="dark">
-          Our services
+          Our solutions
         </PillLink>
         <PillLink href="/work" tone="dark">
           Our work

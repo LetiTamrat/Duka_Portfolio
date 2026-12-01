@@ -5,13 +5,23 @@ import { useActionState } from "react";
 import { type ContactField, type ContactFormState, sendContactMessage } from "@/app/actions/contact";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
-import { Arrow, SectionLabel } from "@/components/site/ui";
+import { Arrow, GridGutter } from "@/components/site/ui";
+import { CONTACT_GOALS } from "@/lib/content";
 
 type CtaSectionProps = {
   /** Page-specific closing headline; the form itself is shared. */
   headline: string;
+  /** Page-specific line under the headline. */
+  sub?: string;
+  /** Label of the message box. */
+  messageLabel?: string;
+  /** Adds the "What are you looking to achieve?" checkboxes. */
+  showGoals?: boolean;
   id?: string;
 };
+
+const DEFAULT_SUB =
+  "Whether you need tailored systems to run smoother, a web platform that drives sales, a sharper market position, or steady customer acquisition, let's start a practical conversation about what your company needs next.";
 
 const FIELD_CLASSES =
   "w-full border-0 border-b border-ink/25 bg-transparent px-0 pb-3 pt-1 font-display text-lg text-ink placeholder:text-ink/35 transition-colors duration-300 focus:border-ink focus:outline-none focus:ring-0";
@@ -76,13 +86,19 @@ function Field({
  * Shared pre-footer contact block: a headline that changes per page,
  * one identical form that emails the team through sendContactMessage.
  */
-export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
+export function CtaSection({
+  headline,
+  sub = DEFAULT_SUB,
+  messageLabel = "What goal are you looking to achieve?",
+  showGoals = false,
+  id = "form",
+}: CtaSectionProps) {
   const [state, formAction, pending] = useActionState(sendContactMessage, INITIAL_STATE);
 
   return (
     <section id={id} className="bg-paper">
       <div className="container-x studio-grid py-24 md:py-36">
-        <SectionLabel>Start a project</SectionLabel>
+        <GridGutter />
 
         <div>
           <TextReveal
@@ -91,11 +107,7 @@ export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
             className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
           />
           <Reveal delay={0.15} className="mt-6">
-            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-              Interested in working with us? Ready to start a project? If
-              you&rsquo;re excited, we&rsquo;re excited. Drop us a line to
-              start a conversation.
-            </p>
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">{sub}</p>
           </Reveal>
 
           <Reveal delay={0.2} className="mt-16">
@@ -124,18 +136,44 @@ export function CtaSection({ headline, id = "form" }: CtaSectionProps) {
                 </div>
 
                 {/* Text, not type="url": browsers would reject "duka.agency" without https://. */}
-                <Field id={`${id}-website`} name="website" label="Website" state={state} inputMode="url" autoComplete="url" maxLength={300} />
+                <Field id={`${id}-website`} name="website" label="Website (optional)" state={state} inputMode="url" autoComplete="url" maxLength={300} />
+
+                {showGoals && (
+                  <fieldset className="flex flex-col gap-4">
+                    <legend className={`${LABEL_CLASSES} mb-4`}>What are you looking to achieve?</legend>
+                    <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                      {CONTACT_GOALS.map((goal, i) => (
+                        <label
+                          key={goal}
+                          htmlFor={`${id}-goal-${i}`}
+                          className="flex cursor-pointer items-start gap-3 font-display text-base leading-snug text-ink"
+                        >
+                          <input
+                            id={`${id}-goal-${i}`}
+                            type="checkbox"
+                            name="goals"
+                            value={goal}
+                            defaultChecked={state.goals?.includes(goal)}
+                            className="mt-1 h-4 w-4 shrink-0 accent-ink"
+                          />
+                          {goal}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor={`${id}-message`} className={LABEL_CLASSES}>
-                    Message<span className="text-accent"> *</span>
+                    {messageLabel}
+                    <span className="text-accent"> *</span>
                   </label>
                   <textarea
                     id={`${id}-message`}
                     name="message"
                     rows={3}
                     required
-                    maxLength={3000}
+                    maxLength={2700}
                     defaultValue={state.values?.message}
                     aria-invalid={state.errors?.message ? true : undefined}
                     aria-describedby={state.errors?.message ? `${id}-message-error` : undefined}

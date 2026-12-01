@@ -13,7 +13,7 @@ import {
 } from "@/lib/site";
 
 type PageMetadataInput = {
-  /** Page title; the root layout appends " | Duka Branding Agency". */
+  /** Page title; the root layout appends " | Duka". */
   title: string;
   /** Use the title exactly as given, without the brand suffix. */
   absoluteTitle?: boolean;
@@ -33,7 +33,7 @@ const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME}: We're different, you should be too.`,
+  alt: `${SITE_NAME}: Built to help your business grow.`,
 };
 
 /** Title, description, canonical, and share tags for one page. */

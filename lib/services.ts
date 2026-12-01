@@ -1,16 +1,29 @@
 /**
- * What Duka offers. One list feeds the home page "What we do" rows, the
- * Services page sections, the footer links, and the structured data.
+ * What Duka offers: six services under three pillars. One list feeds the home
+ * page "What we do" rows, the Services page sections, the footer links, and
+ * the structured data.
  */
 
+export const PILLARS = [
+  { id: "systems", name: "Digital Systems & Platforms" },
+  { id: "positioning", name: "Market Positioning & Visual Presence" },
+  { id: "growth", name: "Audience Storytelling & Customer Growth" },
+] as const;
+
+export type PillarId = (typeof PILLARS)[number]["id"];
+
 export type Service = {
-  /** Anchor on the Services page: /services#<id>. */
+  /** Anchor on the Services page: /services#<id>. Kept stable so old links still land. */
   id: string;
+  /** Which of the three pillars the service sits under. */
+  pillar: PillarId;
   name: string;
   /** One line for the home page row. */
   blurb: string;
   /** Three chips for the home page row. */
   tags: readonly string[];
+  /** The business result, shown above the description on the Services page. */
+  outcome: string;
   /** Paragraph on the Services page. */
   body: string;
   /** Everything included, shown as chips on the Services page. */
@@ -26,122 +39,189 @@ export type Service = {
 
 export const SERVICES: readonly Service[] = [
   {
-    id: "brand-strategy-positioning",
-    name: "Brand strategy & positioning",
-    blurb: "Clarity first: who you are, what you stand for, how you show up.",
-    tags: ["Positioning", "Naming", "Research"],
-    body: "We sharpen your position: who you serve, why you're different, and how you talk about it. Every choice is backed by research into your audience and your market.",
+    id: "software-business-systems",
+    pillar: "systems",
+    name: "Custom Business Systems",
+    blurb:
+      "Eliminate manual bottlenecks with tailored business systems built around how your team actually works, bringing sales, operations, and customer data into one reliable place.",
+    tags: ["Custom software", "Operational systems", "Integration"],
+    outcome: "Streamline operations and scale without manual bottlenecks.",
+    body: "We build tailored business systems that bring your sales, operations, inventory, and customer records into one reliable hub, shaped around how your organization actually runs.",
     items: [
-      "Brand positioning",
-      "Naming",
-      "Brand voice & tone",
-      "Brand story & narrative",
-      "Competitive analysis",
+      "Custom software engineering",
+      "Internal operational systems",
+      "Sales & customer management systems",
+      "Resource & workflow management systems",
+      "System integration",
+      "Ongoing technical support & maintenance",
+    ],
+    projectKeywords: [
+      "software",
+      "erp",
+      "crm",
+      "web application",
+      "automation",
+      "inventory",
+      "business system",
+      "enterprise software",
+      "voice ai",
+      "conversational ai",
+    ],
+  },
+  {
+    id: "websites-ecommerce",
+    pillar: "systems",
+    name: "Web Platforms & Online Storefronts",
+    blurb:
+      "Turn online visitors into paying customers with fast, clean, search-ready websites and online stores engineered for conversion and effortless management.",
+    tags: ["UX/UI", "Web engineering", "E-commerce"],
+    outcome: "Turn your digital presence into a 24/7 sales and lead engine.",
+    body: "We design intuitive interfaces and engineer fast, conversion-focused websites and online stores tested for speed and search visibility, giving your team a dependable platform that's easy to update and built to scale.",
+    items: [
+      "UX/UI design",
+      "Custom website design",
+      "Front-end development",
+      "Back-end development",
+      "E-commerce development",
+      "Online store setup",
+      "CMS setup & integration",
+      "Site speed & performance optimization",
+      "Technical SEO foundations",
+      "Responsive & mobile engineering",
+      "Ongoing platform maintenance",
+    ],
+    quote: { text: "Fast, clean, and on point. Exactly what we needed.", author: "Dermit" },
+    projectKeywords: [
+      "website",
+      "web design",
+      "web platform",
+      "ui/ux",
+      "ux/ui",
+      "e-commerce",
+      "ecommerce",
+      "online store",
+      "product catalog",
+    ],
+  },
+  {
+    id: "brand-strategy-positioning",
+    pillar: "positioning",
+    name: "Market Positioning & Strategic Clarity",
+    blurb:
+      "Compete on value, not price. We clarify who you serve, why customers should choose you, and how your company claims its distinct space in crowded markets.",
+    tags: ["Positioning", "Naming", "Research"],
+    outcome: "Stand apart in crowded markets and attract higher-value customers.",
+    body: "Growth accelerates when customers immediately understand why you matter. Backed by market and audience research, we define who you serve, what sets your offer apart, and the exact language that earns customer conviction.",
+    items: [
+      "Market positioning",
+      "Company & product naming",
+      "Voice & messaging tone",
+      "Company story & commercial narrative",
+      "Competitive landscape analysis",
       "Audience & market research",
-      "Brand architecture",
+      "Offering & portfolio architecture",
     ],
     quote: { text: "Captured who we are perfectly. Duka really listened.", author: "Startup Garage" },
     projectKeywords: ["brand strategy", "branding strategy", "strategy & brand", "positioning", "naming", "brand building"],
   },
   {
     id: "visual-identity-brand-systems",
-    name: "Visual identity & brand systems",
-    blurb: "A look people remember, with clear rules that keep it consistent everywhere.",
-    tags: ["Logo", "Visual identity", "Guidelines"],
-    body: "We turn your strategy into a mark, a look, and clear rules for type, color, imagery, and layout, so your brand looks the same everywhere and your team can use it with confidence.",
+    pillar: "positioning",
+    name: "Visual Systems & Company Presentation",
+    blurb:
+      "Earn instant credibility across every digital and physical touchpoint with a memorable visual identity and practical rules your team can apply consistently.",
+    tags: ["Identity systems", "Guidelines", "Design assets"],
+    outcome: "Command instant trust across every digital and physical touchpoint.",
+    body: "We translate your strategic positioning into an unmistakable visual identity and practical usage guidelines, equipping your team with cohesive templates and rules so your company looks sharp, credible, and consistent everywhere.",
     items: [
-      "Logo design",
-      "Visual identity design",
-      "Brand guidelines documentation",
+      "Logo & mark design",
+      "Complete visual identity design",
+      "Visual guidelines documentation",
       "Design system architecture",
       "Typography system & type pairing",
       "Color palette & usage rules",
       "Icon & illustration system",
-      "Asset library & templates",
-      "Brand application standards (print, digital, environmental)",
-      "Photography & imagery guidelines",
+      "Reusable asset library & templates",
+      "Application standards (print, digital, environmental)",
+      "Photography & imagery direction",
     ],
-    quote: { text: "Iterated until it was perfect — couldn't be happier.", author: "Zemenay Tech" },
-    projectKeywords: ["visual identity", "brand identity", "brand guidelines", "logo", "design system"],
+    quote: { text: "Iterated until it was perfect. Couldn't be happier.", author: "Zemenay Tech" },
+    projectKeywords: [
+      "visual identity",
+      "brand identity",
+      "brand guidelines",
+      "visual guidelines",
+      "logo",
+      "design system",
+      "packaging",
+      "company presentation",
+    ],
   },
   {
     id: "creative-direction-content",
-    name: "Creative direction & content",
-    blurb: "Campaigns and content built to earn attention, then keep it.",
-    tags: ["Campaigns", "Content", "Social media"],
-    body: "We set the creative direction, build the campaigns, and keep a steady stream of content coming: written, shot, and designed by us. We manage the community it builds and report on what's working.",
+    pillar: "growth",
+    name: "Creative Direction & Audience Storytelling",
+    blurb:
+      "Capture attention and build lasting loyalty through purposeful campaigns, original visuals, and consistent storytelling that keeps your company top of mind.",
+    tags: ["Campaigns", "Content production", "Social channels"],
+    outcome: "Capture attention, nurture community, and stay top of mind.",
+    body: "We shape creative campaigns and produce a consistent stream of high-craft storytelling written, filmed, photographed, and designed in-house, while actively engaging your audience and tracking what drives real response.",
     items: [
       "Creative direction",
-      "Campaign concept & development",
-      "Social media strategy & channel planning",
-      "Social media management",
-      "Content calendars & editorial planning",
-      "Copywriting for content & social",
+      "Campaign concept & execution",
+      "Social channel strategy & planning",
+      "Social presence management",
+      "Editorial calendars & content planning",
+      "Copywriting for campaigns & social channels",
       "Photography & videography direction",
-      "Graphic design for social & campaigns",
-      "Community management & engagement",
-      "Content performance analytics & reporting",
+      "Visual design for campaigns & social platforms",
+      "Community engagement & management",
+      "Audience performance analytics & reporting",
     ],
     quote: { text: "Helped us stand out in meaningful ways.", author: "Chewata Awaqi" },
-    projectKeywords: ["content", "social media", "campaign", "creative direction", "photography", "video"],
-  },
-  {
-    id: "websites-ecommerce",
-    name: "Websites & e-commerce",
-    blurb: "Sites and online stores that load fast, read clean, and turn visitors into customers.",
-    tags: ["UX/UI", "Development", "E-commerce"],
-    body: "We design the interface, build the site or online store, and test it for speed before launch. You get a fast website your team can update, with room to grow.",
-    items: [
-      "UX/UI design",
-      "Website design",
-      "Front-end development",
-      "Back-end development",
-      "E-commerce development",
-      "Online store setup",
-      "CMS setup & integration",
-      "Site performance optimization",
-      "Technical SEO foundations",
-      "Responsive & mobile design",
-      "Ongoing site maintenance",
+    projectKeywords: [
+      "content",
+      "social media",
+      "social channel",
+      "campaign",
+      "creative direction",
+      "storytelling",
+      "photography",
+      "video",
     ],
-    quote: { text: "Fast, clean, and on point. Exactly what we needed.", author: "Dermit" },
-    projectKeywords: ["website", "web design", "web platform", "ui/ux", "ux/ui", "e-commerce", "ecommerce", "online store", "product catalog"],
-  },
-  {
-    id: "software-business-systems",
-    name: "Custom software & business systems",
-    blurb: "Software built around how your business runs, from custom tools to ERP and CRM.",
-    tags: ["Custom software", "ERP", "CRM"],
-    body: "We build custom software and set up ERP and CRM systems that bring your sales, operations, and customer data into one place, shaped around how your team actually works.",
-    items: [
-      "Custom software development",
-      "Business systems",
-      "ERP solutions",
-      "CRM solutions",
-      "System integration",
-      "Ongoing support & maintenance",
-    ],
-    projectKeywords: ["software", "erp", "crm", "web application", "automation", "inventory", "business system"],
   },
   {
     id: "digital-marketing-brand-management",
-    name: "Digital marketing & brand management",
-    blurb: "We stay on after launch to grow your reach and keep your brand sharp.",
-    tags: ["Digital marketing", "Brand management", "Consulting"],
-    body: "We grow your reach with digital marketing, then stay close to keep your brand sharp: refreshing assets, updating guidelines, and adjusting as the business grows.",
+    pillar: "growth",
+    name: "Customer Acquisition & Growth Advisory",
+    blurb:
+      "Keep momentum compounding long after launch. We expand your reach, drive qualified leads, and continuously refine your market presence as your business scales.",
+    tags: ["Demand generation", "Ongoing stewardship", "Consulting"],
+    outcome: "Generate consistent demand, expand reach, and keep your presence sharp as you scale.",
+    body: "We pair data-driven customer acquisition campaigns with ongoing strategic stewardship, helping you win new business, keep your visual assets current, align internal teams, and adapt seamlessly as your company grows.",
     items: [
-      "Digital marketing strategy",
-      "Performance marketing",
-      "Brand management",
-      "Brand health audits",
-      "Asset updates and refreshes",
-      "Brand guideline updates",
+      "Digital growth strategy",
+      "Performance acquisition campaigns",
+      "Ongoing identity & asset stewardship",
+      "Market presence health audits",
+      "Asset updates and visual refreshes",
+      "Guideline updates as you expand",
       "On-demand design support",
-      "Brand training workshops for internal teams",
+      "Internal team alignment workshops",
       "Ongoing strategic consulting",
     ],
     quote: { text: "Unique approach, result-focused every time.", author: "Invo Cash" },
-    projectKeywords: ["digital marketing", "performance marketing", "seo", "brand management", "brand support", "marketing"],
+    projectKeywords: [
+      "digital marketing",
+      "performance marketing",
+      "seo",
+      "brand management",
+      "brand support",
+      "ongoing support",
+      "marketing",
+      "customer acquisition",
+      "demand generation",
+    ],
   },
 ];
 
@@ -161,3 +241,9 @@ export function projectsForService<P extends { services: readonly string[] }>(
   );
   return projects.filter((project) => project.services.some((tag) => pattern.test(tag)));
 }
+
+/** The services under each pillar, in list order. */
+export const SERVICES_BY_PILLAR = PILLARS.map((pillar) => ({
+  ...pillar,
+  services: SERVICES.filter((service) => service.pillar === pillar.id),
+}));

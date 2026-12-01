@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 import { SITE_NAME } from "@/lib/site";
 
-export const alt = `${SITE_NAME}: We're different, you should be too.`;
+export const alt = `${SITE_NAME}: Built to help your business grow.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,13 +52,13 @@ export default async function OpenGraphImage() {
           height={70}
         />
         <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05 }}>Built to help your</div>
           <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05 }}>
-            We&rsquo;re
-            <span style={{ color: ACCENT, fontStyle: "italic", marginLeft: 24 }}>different</span>,
+            business
+            <span style={{ color: ACCENT, fontStyle: "italic", marginLeft: 24 }}>grow</span>.
           </div>
-          <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05 }}>you should be too.</div>
           <div style={{ display: "flex", marginTop: 36, fontSize: 32, opacity: 0.7 }}>
-            Branding &amp; web design agency in Addis Ababa
+            Business growth &amp; digital solutions partner in Addis Ababa
           </div>
         </div>
       </div>

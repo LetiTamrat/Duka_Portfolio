@@ -22,11 +22,13 @@ export type HeroLine = {
 type PageHeroProps = {
   variant: AsciiVariant;
   lines: HeroLine[];
-  /** Small parenthetical label above the headline, e.g. "About us". */
-  eyebrow: string;
-  /** Optional short line under the headline. */
+  /** Optional small parenthetical label above the headline. */
+  eyebrow?: string;
+  /** Optional supporting line under the headline. */
   sub?: string;
   cta: { label: string; href: string };
+  /** Optional second, outlined call to action next to the first. */
+  secondaryCta?: { label: string; href: string };
   /** Home runs full-height; inner pages slightly shorter. */
   tall?: boolean;
 };
@@ -37,7 +39,7 @@ type PageHeroProps = {
  * CSS-only so the headline, usually the page's largest paint, doesn't wait
  * for JavaScript.
  */
-export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroProps) {
+export function PageHero({ variant, lines, eyebrow, sub, cta, secondaryCta, tall }: PageHeroProps) {
   const label = lines.map((l) => l.text).join(" ");
   const longest = Math.max(...lines.map((l) => l.text.length + (l.mark ? 2 : 0)));
   // Scale the headline so the longest line fits comfortably on desktop.
@@ -58,14 +60,16 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroPr
       />
 
       <div className="container-x flex flex-1 flex-col items-center justify-center pb-20 pt-32 text-center">
-        {/* The eyebrow sits inside the h1 so the page's main heading names what it's about. */}
-        <h1 aria-label={`${eyebrow}. ${label}`} className="font-hero">
-          <span
-            style={enter(0.1, DURATION.slow)}
-            className="hero-enter mb-6 block font-mono text-xs tracking-normal text-canvas/70 before:content-['('] after:content-[')'] md:mb-8 md:text-sm"
-          >
-            {eyebrow}
-          </span>
+        {/* An eyebrow sits inside the h1 so the page's main heading names what it's about. */}
+        <h1 aria-label={eyebrow ? `${eyebrow}. ${label}` : label} className="font-hero">
+          {eyebrow && (
+            <span
+              style={enter(0.1, DURATION.slow)}
+              className="hero-enter mb-6 block font-mono text-xs tracking-normal text-canvas/70 before:content-['('] after:content-[')'] md:mb-8 md:text-sm"
+            >
+              {eyebrow}
+            </span>
+          )}
 
           <span
             className="block leading-[0.98] tracking-[-0.055em]"
@@ -88,16 +92,24 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, tall }: PageHeroPr
         {sub && (
           <p
             style={enter(0.6, DURATION.base, "12px")}
-            className="hero-enter mt-8 font-display text-lg text-canvas/80 md:text-xl"
+            className="hero-enter mx-auto mt-8 max-w-2xl text-balance font-display text-lg leading-snug text-canvas/80 md:text-xl"
           >
             {sub}
           </p>
         )}
 
-        <div style={enter(0.75, DURATION.base, "12px")} className="hero-enter mt-10 md:mt-12">
+        <div
+          style={enter(0.75, DURATION.base, "12px")}
+          className="hero-enter mt-10 flex flex-wrap items-center justify-center gap-3 md:mt-12"
+        >
           <PillLink href={cta.href} tone="light">
             {cta.label}
           </PillLink>
+          {secondaryCta && (
+            <PillLink href={secondaryCta.href} tone="outline-light">
+              {secondaryCta.label}
+            </PillLink>
+          )}
         </div>
       </div>
     </section>

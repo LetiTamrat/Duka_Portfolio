@@ -12,7 +12,7 @@ import { DURATION, EASE_OUT_EXPO, EASE_SOFT, STAGGER } from "@/lib/motion";
 const NAV_LINKS = [
   { label: "About", href: "/about", mark: "*" },
   { label: "How We Work", href: "/how-we-work", mark: "#" },
-  { label: "Services", href: "/services", mark: "+" },
+  { label: "Solutions", href: "/services", mark: "+" },
   { label: "Work", href: "/work", mark: "//" },
 ] as const;
 
@@ -111,7 +111,7 @@ export function Header() {
               aria-current={pathname === "/contact" ? "page" : undefined}
               className="group hidden items-center gap-1.5 font-display text-[15px] md:inline-flex"
             >
-              <span className="link-slide">Let&rsquo;s talk</span>
+              <span className="link-slide">Start a Conversation</span>
               <ArrowUpRight className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
 

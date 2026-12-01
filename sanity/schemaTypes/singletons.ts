@@ -43,14 +43,16 @@ export const contactPage = defineType({
   fields: [
     defineField({
       name: "introHeading",
-      title: "Intro paragraph",
+      title: "Intro heading",
       type: "text",
-      rows: 3,
+      rows: 2,
     }),
     defineField({
       name: "introSub",
-      title: "Intro closing line",
-      type: "string",
+      title: "Intro text",
+      description: "Leave a blank line between paragraphs.",
+      type: "text",
+      rows: 6,
     }),
     defineField({
       name: "directHeading",

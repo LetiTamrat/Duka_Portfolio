@@ -196,7 +196,7 @@ export async function getClients(): Promise<Client[]> {
 export async function getTeam(): Promise<TeamMember[]> {
   const data = await sanityFetch<(Omit<TeamMember, "photo"> & { photo?: RawImage })[]>(TEAM_QUERY, ["teamMember"]);
   if (!data) return FALLBACK_TEAM;
-  return data.map((m) => ({ ...m, photo: img(m.photo) }));
+  return data.map((m) => ({ ...m, role: (m.role ?? "").trim(), group: m.group ?? undefined, photo: img(m.photo) }));
 }
 
 export async function getContact(): Promise<ContactInfo> {

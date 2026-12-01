@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
 import { TextReveal } from "@/components/motion/TextReveal";
-import { Arrow, SectionLabel } from "@/components/site/ui";
+import { Arrow, GridGutter } from "@/components/site/ui";
 import { TESTIMONIALS } from "@/lib/content";
 import { DURATION, EASE_OUT_EXPO } from "@/lib/motion";
 
@@ -24,9 +24,7 @@ export function Testimonials({ title }: TestimonialsProps) {
   return (
     <section data-theme="dark" className="bg-ink text-canvas">
       <div className="container-x studio-grid py-24 md:py-36">
-        <div className="text-canvas">
-          <SectionLabel>Testimonials</SectionLabel>
-        </div>
+        <GridGutter />
 
         <div>
           {title && (

@@ -53,6 +53,21 @@ export const teamMember = defineType({
     }),
     imageWithAlt("photo", "Photo"),
     defineField({
+      name: "group",
+      title: "Team group",
+      type: "string",
+      description: "Where this person appears on the About page. Leave empty to list them after the groups.",
+      // Keep in sync with TEAM_GROUPS in lib/content.ts.
+      options: {
+        list: [
+          { title: "Leadership & Delivery", value: "leadership" },
+          { title: "Technology & Digital Products", value: "technology" },
+          { title: "Visual Craft, Storytelling & Customer Growth", value: "growth" },
+        ],
+        layout: "radio",
+      },
+    }),
+    defineField({
       name: "order",
       title: "Sort order",
       type: "number",

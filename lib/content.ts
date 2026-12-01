@@ -13,7 +13,7 @@ export const TESTIMONIALS = [
     author: "Dermit",
   },
   {
-    quote: "Iterated until it was perfect — couldn't be happier.",
+    quote: "Iterated until it was perfect. Couldn't be happier.",
     author: "Zemenay Tech",
   },
   {
@@ -53,4 +53,22 @@ export const CLIENT_LOGOS = [
   { name: "Rozis", src: "/logos/rozis.png", width: 3087, height: 3066 },
   { name: "Unique", src: "/logos/unique.png", width: 4501, height: 1425 },
   { name: "Zemenay", src: "/logos/zemenay.png", width: 1830, height: 348 },
+] as const;
+
+/** "What are you looking to achieve?" options on the Contact page form. */
+export const CONTACT_GOALS = [
+  "Custom Business Systems & Software",
+  "Web Platform or Online Storefront",
+  "Market Positioning & Strategic Clarity",
+  "Visual Identity & Design Systems",
+  "Creative Campaigns & Audience Storytelling",
+  "Customer Acquisition & Ongoing Growth Advisory",
+  "Full Growth Partner (Multiple Areas)",
+] as const;
+
+/** About page team groups, in display order. Values match the CMS "Team group" field. */
+export const TEAM_GROUPS = [
+  { id: "leadership", name: "Leadership & Delivery" },
+  { id: "technology", name: "Technology & Digital Products" },
+  { id: "growth", name: "Visual Craft, Storytelling & Customer Growth" },
 ] as const;
