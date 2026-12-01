@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
+import { CapabilityJourney } from "@/components/site/CapabilityJourney";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionIcon } from "@/components/site/SectionIcon";
 import { Testimonials } from "@/components/site/Testimonials";
-import { Arrow, PillLink, Tag } from "@/components/site/ui";
+import { PillLink } from "@/components/site/ui";
 import { ProjectBento } from "@/components/work/ProjectBento";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
 import { pageMetadata } from "@/lib/seo";
-import { SERVICES, SERVICES_BY_PILLAR, serviceHref } from "@/lib/services";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -84,42 +83,11 @@ export default async function HomePage() {
               <SectionIcon src="/graphics/process/system.webp" className="max-md:order-first" />
             </div>
 
-            {SERVICES_BY_PILLAR.map((pillar) => (
-              <div key={pillar.id} className="mt-14 md:mt-20">
-                <Reveal y={16}>
-                  <h3 className="font-mono text-xs uppercase text-ink/55 md:text-sm">({pillar.name})</h3>
-                </Reveal>
-                <ul className="mt-5 border-t border-ink/25">
-                  {pillar.services.map((cap, i) => (
-                    <li key={cap.id} className="border-b border-ink/25">
-                      <Reveal delay={i * 0.05} y={16}>
-                        <Link href={serviceHref(cap)} className="group flex flex-col gap-3 py-6 md:py-7">
-                          <div className="flex items-center gap-x-6 gap-y-3 max-md:flex-wrap">
-                            <span aria-hidden className="font-mono text-xs text-ink/50 md:text-sm">
-                              {String(SERVICES.indexOf(cap) + 1).padStart(2, "0")}
-                            </span>
-                            <h4 className="text-2xl transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 md:text-[1.9rem]">
-                              {cap.name}
-                            </h4>
-                            <div className="flex flex-wrap gap-2 md:gap-3">
-                              {cap.tags.map((tag) => (
-                                <Tag key={tag} tone="dark">
-                                  {tag}
-                                </Tag>
-                              ))}
-                            </div>
-                            <Arrow className="ml-auto shrink-0 text-base transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-accent max-md:hidden" />
-                          </div>
-                          <p className="max-w-2xl text-[15px] leading-relaxed text-ink/65">{cap.blurb}</p>
-                        </Link>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="mt-16 md:mt-24">
+              <CapabilityJourney />
+            </div>
 
-            <Reveal delay={0.1} className="mt-12">
+            <Reveal delay={0.1} className="mt-16 md:mt-20">
               <PillLink href="/services" tone="dark">
                 Explore All Solutions
               </PillLink>

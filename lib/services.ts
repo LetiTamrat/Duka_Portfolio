@@ -5,9 +5,9 @@
  */
 
 export const PILLARS = [
-  { id: "systems", name: "Digital Systems & Platforms" },
-  { id: "positioning", name: "Market Positioning & Visual Presence" },
-  { id: "growth", name: "Audience Storytelling & Customer Growth" },
+  { id: "systems", name: "Digital Systems & Platforms", outcome: "Operate smarter." },
+  { id: "positioning", name: "Market Positioning & Visual Presence", outcome: "Stand out clearly." },
+  { id: "growth", name: "Audience Storytelling & Customer Growth", outcome: "Win more customers." },
 ] as const;
 
 export type PillarId = (typeof PILLARS)[number]["id"];
