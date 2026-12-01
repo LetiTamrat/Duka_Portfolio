@@ -14,7 +14,7 @@ const components: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
-    // Body italics stay in the text face; the brand serif is for headline emphasis.
+    // Italics an editor sets in the CMS stay in the same sans face.
     em: ({ children }) => <em className="font-[inherit] italic">{children}</em>,
     link: ({ value, children }) => {
       const href: string = value?.href ?? "#";

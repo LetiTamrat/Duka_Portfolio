@@ -35,7 +35,7 @@ export async function Footer() {
           </div>
           <div>
             <p className="max-w-4xl font-hero text-[clamp(2.4rem,6vw,5.5rem)] leading-[1] tracking-[-0.05em]">
-              Built to help your business <em className="text-accent">grow</em>.
+              Built to help your business <span className="text-accent">grow</span>.
             </p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-canvas/65 md:mt-8">
               Smart digital systems, clear market positioning, and steady customer growth, all working

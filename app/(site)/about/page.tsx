@@ -101,7 +101,7 @@ export default async function AboutPage() {
                 audience engagement.
               </p>
               <p>
-                At Duka, we <em className="text-ink">close that gap.</em> We combine commercial
+                At Duka, we <span className="text-ink">close that gap.</span> We combine commercial
                 strategy, software engineering, visual craft, and demand generation so every part of
                 your business reinforces the next.
               </p>

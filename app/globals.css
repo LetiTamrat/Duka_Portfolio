@@ -23,7 +23,6 @@
   --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
   --font-hero: var(--font-inter-tight), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-fragment), ui-monospace, monospace;
-  --font-brand: var(--font-rumelaz), ui-serif, serif;
 
   /* ── Motion tokens ──────────────────────────────────── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -63,11 +62,11 @@
     text-wrap: balance;
   }
 
-  /* Emphasis phrases carry the Duka brand face */
+  /* One type family throughout: emphasis never switches to a serif or italic face. */
   em,
   .highlight {
-    font-family: var(--font-brand);
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
   }
 
   ::selection {

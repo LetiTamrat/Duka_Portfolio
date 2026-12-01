@@ -15,9 +15,7 @@ const ACCENT = "#ffaa00";
 
 /** Default share card, used by any page without its own image. */
 export default async function OpenGraphImage() {
-  const [regular, italic, logo, mark] = await Promise.all([
-    readFile(join(process.cwd(), "app/fonts/RumelazGekinsa-Regular.ttf")),
-    readFile(join(process.cwd(), "app/fonts/RumelazGekinsa-Italic.ttf")),
+  const [logo, mark] = await Promise.all([
     readFile(join(process.cwd(), "public/graphics/logo-light.svg")),
     readFile(join(process.cwd(), "public/graphics/asterisk-sm.png")),
   ]);
@@ -34,7 +32,8 @@ export default async function OpenGraphImage() {
           padding: 72,
           background: INK,
           color: CANVAS,
-          fontFamily: "Rumelaz",
+          // The built-in sans face; no serif or italic anywhere.
+          letterSpacing: "-0.03em",
           position: "relative",
         }}
       >
@@ -55,7 +54,7 @@ export default async function OpenGraphImage() {
           <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05 }}>Built to help your</div>
           <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05 }}>
             business
-            <span style={{ color: ACCENT, fontStyle: "italic", marginLeft: 24 }}>grow</span>.
+            <span style={{ color: ACCENT, marginLeft: 22 }}>grow</span>.
           </div>
           <div style={{ display: "flex", marginTop: 36, fontSize: 32, opacity: 0.7 }}>
             Business growth &amp; digital solutions partner in Addis Ababa
@@ -63,12 +62,6 @@ export default async function OpenGraphImage() {
         </div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: "Rumelaz", data: regular, weight: 400, style: "normal" },
-        { name: "Rumelaz", data: italic, weight: 400, style: "italic" },
-      ],
-    },
+    size,
   );
 }

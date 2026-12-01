@@ -187,7 +187,7 @@ export default function HowWeWorkPage() {
             <Reveal delay={0.15} className="mt-8">
               <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
                 Because engineering, market positioning, visual design, and customer acquisition
-                live under one roof at Duka, <em className="text-ink">nothing gets lost between vendors.</em>{" "}
+                live under one roof at Duka, <span className="text-ink">nothing gets lost between vendors.</span>{" "}
                 Your systems support a smoother customer experience, your visual presence elevates
                 perceived value, and your audience outreach drives sustained growth.
               </p>

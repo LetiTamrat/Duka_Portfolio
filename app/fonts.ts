@@ -1,5 +1,4 @@
 import { Fragment_Mono, Inter, Inter_Tight, Space_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
 
 /** Body copy. */
 export const inter = Inter({
@@ -29,22 +28,4 @@ export const mono = Fragment_Mono({
   weight: ["400"],
   display: "swap",
   variable: "--font-fragment",
-});
-
-/** Duka's brand face — kept for italic emphasis moments. */
-export const rumelaz = localFont({
-  src: [
-    {
-      path: "./fonts/RumelazGekinsa-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/RumelazGekinsa-Italic.ttf",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  display: "swap",
-  variable: "--font-rumelaz",
 });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-import { grotesk, inter, interTight, mono, rumelaz } from "./fonts";
+import { grotesk, inter, interTight, mono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${grotesk.variable} ${interTight.variable} ${mono.variable} ${rumelaz.variable} h-full`}
+      className={`${inter.variable} ${grotesk.variable} ${interTight.variable} ${mono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
