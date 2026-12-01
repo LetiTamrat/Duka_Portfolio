@@ -5,7 +5,7 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { ArrowUpRight, GridGutter } from "@/components/site/ui";
+import { ArrowUpRight } from "@/components/site/ui";
 import { getContact, telHref } from "@/lib/cms/api";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
@@ -53,25 +53,26 @@ export default async function ContactPage() {
       />
 
       {/* ── Intro ────────────────────────────────────────────── */}
-      <section className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
-        <div>
-          <TextReveal
-            as="h2"
-            text={contact.introHeading}
-            stagger={0.03}
-            className="max-w-3xl text-[clamp(1.75rem,3vw,2.5rem)]"
-          />
-          <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
-            {paragraphs(contact.introSub).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </Reveal>
+      <section className="bg-mist">
+        <div className="container-x studio-grid py-24 md:py-36">
+          <div>
+            <TextReveal
+              as="h2"
+              text={contact.introHeading}
+              stagger={0.03}
+              className="max-w-3xl text-[clamp(1.75rem,3vw,2.5rem)]"
+            />
+            <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
+              {paragraphs(contact.introSub).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── Contact details ──────────────────────────────────── */}
-      <section className="container-x studio-grid pb-24 md:pb-36">
+      <section className="container-x studio-grid py-24 md:py-36">
         <div>
           <Reveal delay={0.1}>
             <p className="max-w-[16rem] text-[15px] leading-relaxed text-ink/60">{contact.directBody}</p>

@@ -6,7 +6,6 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { GridGutter } from "@/components/site/ui";
 import { getTeam } from "@/lib/cms/api";
 import type { TeamMember } from "@/lib/cms/types";
 import { TEAM_GROUPS } from "@/lib/content";
@@ -82,38 +81,38 @@ export default async function AboutPage() {
       />
 
       {/* ── Why we're here ───────────────────────────────────── */}
-      <section className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
-        <div>
-          <TextReveal
-            as="h2"
-            text="Every business comes to us with a goal. Our job is to build what gets you there."
-            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-          />
-          <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
-            <p>
-              Behind every growing company is something worth protecting and scaling: a product you
-              believe in, a service customers rely on, and an ambition to lead your market.
-            </p>
-            <p>
-              Yet too many organizations stall because their internal systems, public presentation,
-              and customer outreach pull in different directions. Great design can&rsquo;t fix clunky
-              operations; strong software won&rsquo;t scale without clear positioning and consistent
-              audience engagement.
-            </p>
-            <p>
-              At Duka, we <em className="text-ink">close that gap.</em> We combine commercial
-              strategy, software engineering, visual craft, and demand generation so every part of
-              your business reinforces the next.
-            </p>
-          </Reveal>
+      <section className="bg-mist">
+        <div className="container-x studio-grid py-24 md:py-36">
+          <div>
+            <TextReveal
+              as="h2"
+              text="Every business comes to us with a goal. Our job is to build what gets you there."
+              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+            />
+            <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
+              <p>
+                Behind every growing company is something worth protecting and scaling: a product you
+                believe in, a service customers rely on, and an ambition to lead your market.
+              </p>
+              <p>
+                Yet too many organizations stall because their internal systems, public presentation,
+                and customer outreach pull in different directions. Great design can&rsquo;t fix clunky
+                operations; strong software won&rsquo;t scale without clear positioning and consistent
+                audience engagement.
+              </p>
+              <p>
+                At Duka, we <em className="text-ink">close that gap.</em> We combine commercial
+                strategy, software engineering, visual craft, and demand generation so every part of
+                your business reinforces the next.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── How we think ─────────────────────────────────────── */}
-      <section className="bg-mist text-ink">
+      <section className="bg-paper text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
-          <GridGutter />
           <div>
             <TextReveal as="h2" text="How we think." className="text-[clamp(2rem,3.4vw,2.75rem)]" />
             <ul className="mt-14 grid gap-10 border-t border-ink/25 pt-10 md:mt-20 md:grid-cols-3 md:gap-8">
@@ -135,7 +134,6 @@ export default async function AboutPage() {
 
       {/* ── Our team ─────────────────────────────────────────── */}
       <section id="team" className="container-x studio-grid scroll-mt-24 py-24 md:py-36">
-        <GridGutter />
         <div>
           <TextReveal
             as="h2"

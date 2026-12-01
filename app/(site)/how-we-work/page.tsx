@@ -6,7 +6,7 @@ import { ProcessStack, type ProcessStep } from "@/components/process/ProcessStac
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { GridGutter, PillLink } from "@/components/site/ui";
+import { PillLink } from "@/components/site/ui";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const PAGE = {
@@ -145,32 +145,33 @@ export default function HowWeWorkPage() {
         cta={{ label: "See Client Results", href: "/work" }}
       />
 
-      {/* ── Intro ────────────────────────────────────────────── */}
-      <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
-        <GridGutter />
-        <div>
-          <TextReveal
-            as="h2"
-            text="From business objective to working solution."
-            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-          />
-          <Reveal delay={0.15} className="mt-6">
-            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-              Custom systems, a high-converting web platform, a cohesive visual identity, or an
-              audience growth engine. Each follows the same structured path from discovery to
-              lasting commercial impact.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <div className="bg-mist">
+        {/* ── Intro ────────────────────────────────────────────── */}
+        <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
+          <div>
+            <TextReveal
+              as="h2"
+              text="From business objective to working solution."
+              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+            />
+            <Reveal delay={0.15} className="mt-6">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+                Custom systems, a high-converting web platform, a cohesive visual identity, or an
+                audience growth engine. Each follows the same structured path from discovery to
+                lasting commercial impact.
+              </p>
+            </Reveal>
+          </div>
+        </section>
 
-      {/* ── Steps: stacking cards ────────────────────────────── */}
-      <section aria-label="Our process, step by step" className="mx-auto max-w-[90rem] px-4 pb-24 md:px-6 md:pb-36">
-        <ProcessStack steps={STEPS} />
-      </section>
+        {/* ── Steps: stacking cards ────────────────────────────── */}
+        <section aria-label="Our process, step by step" className="mx-auto max-w-[90rem] px-4 pb-24 md:px-6 md:pb-36">
+          <ProcessStack steps={STEPS} />
+        </section>
+      </div>
 
       {/* ── Why work with us ─────────────────────────────────── */}
-      <section className="bg-mist text-ink">
+      <section className="text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
           <div>
             <PillLink href="/services" tone="dark">

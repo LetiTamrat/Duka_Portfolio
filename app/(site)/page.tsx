@@ -8,7 +8,7 @@ import { CtaSection } from "@/components/site/CtaSection";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
-import { Arrow, GridGutter, PillLink, Tag } from "@/components/site/ui";
+import { Arrow, PillLink, Tag } from "@/components/site/ui";
 import { ProjectList } from "@/components/work/ProjectList";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
 import { pageMetadata } from "@/lib/seo";
@@ -41,29 +41,29 @@ export default async function HomePage() {
       />
 
       {/* ── Why businesses partner with Duka ─────────────────── */}
-      <section className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
-        <div>
-          <TextReveal
-            as="h2"
-            text="Growing a business shouldn't require coordinating three disconnected vendors."
-            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-          />
-          <Reveal delay={0.15} className="mt-6">
-            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-              Most companies hit a ceiling when their internal systems slow them down, their market
-              presence fails to earn trust, and their outreach doesn&rsquo;t convert. We unite
-              engineering, strategic positioning, visual craft, and customer growth under one roof,
-              so every move directly strengthens your bottom line.
-            </p>
-          </Reveal>
+      <section className="bg-mist">
+        <div className="container-x studio-grid py-24 md:py-36">
+          <div>
+            <TextReveal
+              as="h2"
+              text="Growing a business shouldn't require coordinating three disconnected vendors."
+              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+            />
+            <Reveal delay={0.15} className="mt-6">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+                Most companies hit a ceiling when their internal systems slow them down, their market
+                presence fails to earn trust, and their outreach doesn&rsquo;t convert. We unite
+                engineering, strategic positioning, visual craft, and customer growth under one roof,
+                so every move directly strengthens your bottom line.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── What we do ───────────────────────────────────────── */}
       <section data-theme="dark" className="bg-ink text-canvas">
         <div className="container-x studio-grid py-24 md:py-36">
-          <GridGutter />
 
           <div>
             <TextReveal
@@ -126,7 +126,6 @@ export default async function HomePage() {
       {/* ── Highlighted projects ─────────────────────────────── */}
       {home.highlights.length > 0 && (
         <section className="container-x studio-grid py-24 md:py-36">
-          <GridGutter />
           <div>
             <TextReveal
               as="h2"
@@ -156,7 +155,6 @@ export default async function HomePage() {
         // Shares the light background with the projects above, so it skips its own top padding.
         <section className={`pb-24 md:pb-36 ${home.highlights.length > 0 ? "" : "pt-24 md:pt-36"}`}>
           <div className="container-x studio-grid">
-            <GridGutter />
             <TextReveal
               as="h2"
               text="Businesses building with Duka."
@@ -173,7 +171,6 @@ export default async function HomePage() {
 
       {/* ── A little about us ────────────────────────────────── */}
       <section className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
         <div>
           <TextReveal
             as="h2"

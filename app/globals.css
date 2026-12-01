@@ -115,6 +115,11 @@
     }
   }
 
+  /* A row with nothing in the label column uses the full width, lined up with the logo. */
+  .studio-grid > :only-child {
+    grid-column: 1 / -1;
+  }
+
   /* Hero entrance: pure CSS so the headline paints before JavaScript loads */
   .hero-enter {
     animation: hero-enter var(--hero-duration) var(--ease-out-expo) var(--hero-delay) both;

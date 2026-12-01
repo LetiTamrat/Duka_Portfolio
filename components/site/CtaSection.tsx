@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { type ContactField, type ContactFormState, sendContactMessage } from "@/app/actions/contact";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
-import { Arrow, GridGutter } from "@/components/site/ui";
+import { Arrow } from "@/components/site/ui";
 import { CONTACT_GOALS } from "@/lib/content";
 
 type CtaSectionProps = {
@@ -98,7 +98,6 @@ export function CtaSection({
   return (
     <section id={id} className="bg-paper">
       <div className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
 
         <div>
           <TextReveal

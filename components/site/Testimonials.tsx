@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
-import { Arrow, GridGutter } from "@/components/site/ui";
+import { Arrow } from "@/components/site/ui";
 import { TESTIMONIALS } from "@/lib/content";
 
 type TestimonialsProps = {
@@ -61,7 +61,6 @@ export function Testimonials({ title }: TestimonialsProps) {
       <div className="container-x py-24 md:py-36">
         {title && (
           <div className="studio-grid mb-14 md:mb-20">
-            <GridGutter />
             <TextReveal as="h2" text={title} className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]" />
           </div>
         )}

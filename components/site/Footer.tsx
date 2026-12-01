@@ -46,7 +46,6 @@ export async function Footer() {
 
         {/* Band 2 — contact / navigate / services */}
         <div className="studio-grid mt-20 md:mt-28">
-          <div aria-hidden className="hidden lg:block" />
           <div className="grid gap-12 text-[15px] sm:grid-cols-2 md:grid-cols-3">
             <div>
               <h2 className="mb-5 font-mono text-xs uppercase text-canvas/50">(Contact)</h2>

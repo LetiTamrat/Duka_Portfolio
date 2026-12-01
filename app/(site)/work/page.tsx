@@ -6,7 +6,6 @@ import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
-import { GridGutter } from "@/components/site/ui";
 import { ProjectGrid } from "@/components/work/ProjectGrid";
 import { getProjects } from "@/lib/cms/api";
 import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
@@ -49,36 +48,37 @@ export default async function WorkPage() {
       />
 
       {/* ── Intro + stats ────────────────────────────────────── */}
-      <section className="container-x studio-grid py-24 md:py-36">
-        <GridGutter />
-        <div>
-          <TextReveal
-            as="h2"
-            text="A fast-growing agribusiness needing a discoverable digital storefront. A specialty coffee producer preparing to stand out on retail shelves. A healthcare venture getting investor-ready."
-            className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-          />
-          <Reveal delay={0.15} className="mt-6">
-            <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-              Different industries, different objectives, same starting move: understand the business
-              deeply, then build solutions designed to last.
-            </p>
-          </Reveal>
-
-          {STATS.length > 0 && (
-            <Reveal delay={0.2} className="mt-16 md:mt-20">
-              <dl className="grid gap-10 border-t border-ink pt-10 sm:grid-cols-3">
-                {STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="sr-only">{stat.label}</dt>
-                    <dd className="font-hero text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.05em]">
-                      {stat.value}
-                    </dd>
-                    <dd className="mt-3 font-mono text-xs uppercase text-ink/55">{stat.label}</dd>
-                  </div>
-                ))}
-              </dl>
+      <section className="bg-mist">
+        <div className="container-x studio-grid py-24 md:py-36">
+          <div>
+            <TextReveal
+              as="h2"
+              text="A fast-growing agribusiness needing a discoverable digital storefront. A specialty coffee producer preparing to stand out on retail shelves. A healthcare venture getting investor-ready."
+              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+            />
+            <Reveal delay={0.15} className="mt-6">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+                Different industries, different objectives, same starting move: understand the business
+                deeply, then build solutions designed to last.
+              </p>
             </Reveal>
-          )}
+  
+            {STATS.length > 0 && (
+              <Reveal delay={0.2} className="mt-16 md:mt-20">
+                <dl className="grid gap-10 border-t border-ink pt-10 sm:grid-cols-3">
+                  {STATS.map((stat) => (
+                    <div key={stat.label}>
+                      <dt className="sr-only">{stat.label}</dt>
+                      <dd className="font-hero text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.05em]">
+                        {stat.value}
+                      </dd>
+                      <dd className="mt-3 font-mono text-xs uppercase text-ink/55">{stat.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            )}
+          </div>
         </div>
       </section>
 
@@ -97,7 +97,6 @@ export default async function WorkPage() {
       {/* ── Ongoing support interlude ────────────────────────── */}
       <section className="bg-accent text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
-          <GridGutter />
           <Reveal>
             <p className="max-w-4xl font-hero text-[clamp(1.9rem,4vw,3.5rem)] leading-[1.05] tracking-[-0.04em]">
               &ldquo;Shipping is only step one. Every company above kept evolving
