@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
-import { LogoGrid } from "@/components/site/LogoGrid";
+import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Arrow, GridGutter, PillLink, Tag } from "@/components/site/ui";
@@ -31,10 +31,9 @@ export default async function HomePage() {
         variant="home"
         tall
         lines={[
-          { text: "We help businesses" },
-          { text: "operate smarter," },
-          { text: "stand out clearly," },
-          { text: "and win more customers." },
+          { text: "Operate smarter." },
+          { text: "Stand out clearly." },
+          { text: "Win more customers." },
         ]}
         sub="From tailored business systems and high-converting web platforms to distinctive visual identity, storytelling, and demand generation, we build the tools and market presence your business needs to scale."
         cta={{ label: "Start a Project", href: "/contact" }}
@@ -155,20 +154,18 @@ export default async function HomePage() {
       {/* ── Client logos ─────────────────────────────────────── */}
       {clients.length > 0 && (
         // Shares the light background with the projects above, so it skips its own top padding.
-        <section
-          className={`container-x studio-grid pb-24 md:pb-36 ${home.highlights.length > 0 ? "" : "pt-24 md:pt-36"}`}
-        >
-          <GridGutter />
-          <div>
+        <section className={`pb-24 md:pb-36 ${home.highlights.length > 0 ? "" : "pt-24 md:pt-36"}`}>
+          <div className="container-x studio-grid">
+            <GridGutter />
             <TextReveal
               as="h2"
               text="Businesses building with Duka."
               className="text-[clamp(2rem,3.4vw,2.75rem)]"
             />
-            <Reveal delay={0.15} className="mt-14 md:mt-20">
-              <LogoGrid clients={clients} />
-            </Reveal>
           </div>
+          <Reveal delay={0.15} className="mx-auto mt-14 max-w-[90rem] md:mt-20">
+            <LogoMarquee clients={clients} />
+          </Reveal>
         </section>
       )}
 

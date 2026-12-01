@@ -74,9 +74,8 @@ export default async function AboutPage() {
       <PageHero
         variant="about"
         lines={[
-          { text: "We exist to help" },
-          { text: "businesses grow and" },
-          { text: "keep winning for years." },
+          { text: "Helping businesses" },
+          { text: "grow and keep winning." },
         ]}
         sub="We are an integrated digital systems, market positioning, and customer growth partner in Addis Ababa, helping ambitious organizations turn business goals into working tools, trusted presence, and measurable market momentum."
         cta={{ label: "Meet the Team", href: "#team" }}
@@ -112,20 +111,20 @@ export default async function AboutPage() {
       </section>
 
       {/* ── How we think ─────────────────────────────────────── */}
-      <section data-theme="dark" className="bg-ink text-canvas">
+      <section className="bg-mist text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
           <GridGutter />
           <div>
             <TextReveal as="h2" text="How we think." className="text-[clamp(2rem,3.4vw,2.75rem)]" />
-            <ul className="mt-14 grid gap-10 border-t border-canvas/30 pt-10 md:mt-20 md:grid-cols-3 md:gap-8">
+            <ul className="mt-14 grid gap-10 border-t border-ink/25 pt-10 md:mt-20 md:grid-cols-3 md:gap-8">
               {PRINCIPLES.map((principle, i) => (
                 <li key={principle.title}>
                   <Reveal delay={i * 0.08}>
-                    <span aria-hidden className="font-mono text-xs text-accent md:text-sm">
+                    <span aria-hidden className="font-mono text-xs text-ink/55 md:text-sm">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-3 text-2xl md:text-[1.6rem]">{principle.title}</h3>
-                    <p className="mt-4 text-[15px] leading-relaxed text-canvas/65">{principle.body}</p>
+                    <p className="mt-4 text-[15px] leading-relaxed text-ink/65">{principle.body}</p>
                   </Reveal>
                 </li>
               ))}

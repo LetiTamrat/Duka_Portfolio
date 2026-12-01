@@ -42,8 +42,7 @@ export default async function WorkPage() {
         variant="work"
         lines={[
           { text: "Real businesses." },
-          { text: "Practical solutions." },
-          { text: "Measurable forward momentum." },
+          { text: "Real momentum." },
         ]}
         sub="See how we've partnered with companies across industries to modernize their digital platforms, sharpen how they compete, and strengthen customer engagement."
         cta={{ label: "Explore Projects", href: "#projects" }}

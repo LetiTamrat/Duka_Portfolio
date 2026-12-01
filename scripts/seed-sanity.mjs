@@ -129,7 +129,7 @@ async function run() {
     directHeading: "Direct access, every time.",
     directBody: "Call, message, or email us directly. You'll always reach the people actually doing the work.",
     phones: ["+251 905 093 496", "+251 943 195 220"],
-    email: "duka.creativess@gmail.com",
+    email: "contact@duka.agency",
     socials: [],
   });
   console.log("  ✓ Home page, Contact page");

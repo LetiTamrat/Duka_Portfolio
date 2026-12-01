@@ -137,9 +137,9 @@ export default function HowWeWorkPage() {
       <PageHero
         variant="how-we-work"
         lines={[
-          { text: "Every business challenge" },
-          { text: "is different. Our commitment" },
-          { text: "to results stays the same." },
+          { text: "Different challenges." },
+          { text: "Same commitment" },
+          { text: "to results." },
         ]}
         sub="Whether we're building internal business systems, launching an online storefront, sharpening how your company shows up in the market, or accelerating customer demand, we follow a disciplined process built around measurable outcomes."
         cta={{ label: "See Client Results", href: "/work" }}
@@ -170,10 +170,10 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* ── Why work with us ─────────────────────────────────── */}
-      <section data-theme="dark" className="bg-ink text-canvas">
+      <section className="bg-mist text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
           <div>
-            <PillLink href="/services" tone="light">
+            <PillLink href="/services" tone="dark">
               Our Solutions
             </PillLink>
           </div>
@@ -184,9 +184,9 @@ export default function HowWeWorkPage() {
               className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
             />
             <Reveal delay={0.15} className="mt-8">
-              <p className="max-w-2xl text-lg leading-relaxed text-canvas/70">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
                 Because engineering, market positioning, visual design, and customer acquisition
-                live under one roof at Duka, <em className="text-accent">nothing gets lost between vendors.</em>{" "}
+                live under one roof at Duka, <em className="text-ink">nothing gets lost between vendors.</em>{" "}
                 Your systems support a smoother customer experience, your visual presence elevates
                 perceived value, and your audience outreach drives sustained growth.
               </p>

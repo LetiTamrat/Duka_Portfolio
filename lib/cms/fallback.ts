@@ -99,7 +99,7 @@ export const FALLBACK_CONTACT: ContactInfo = {
   directHeading: "Speak directly with the people solving the problem.",
   directBody: "No layers of red tape. Call, message, or email us directly to start a practical conversation with our team.",
   phones: ["+251 905 093 496", "+251 986 549 095"],
-  email: "duka.creativess@gmail.com",
+  email: "contact@duka.agency",
   socials: [
     { label: "Instagram", url: "https://www.instagram.com/duka.creatives/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/company/duka-creatives/" },

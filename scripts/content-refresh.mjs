@@ -8,8 +8,9 @@
  *
  * --apply needs SANITY_API_WRITE_TOKEN in .env.local (an Editor token from
  * sanity.io/manage → API → Tokens); the dry run works without it. Only the fields listed here are
- * touched; images, media rows, and everything else stay as they are. The
- * contact email is deliberately left alone: the contact form delivers to it.
+ * touched; images, media rows, and everything else stay as they are.
+ * Note: the contact form delivers to the contact email, so contact@duka.agency
+ * must be a working inbox before this runs.
  */
 import { createClient } from "@sanity/client";
 
@@ -64,6 +65,7 @@ const CONTACT = {
   directHeading: "Speak directly with the people solving the problem.",
   directBody:
     "No layers of red tape. Call, message, or email us directly to start a practical conversation with our team.",
+  email: "contact@duka.agency",
 };
 
 /** name → [role, group, order]. Order follows the doc's About page. */
@@ -213,7 +215,7 @@ log.push(`homePage: headings + about text; highlights → ${highlightRefs.map((p
 
 // Contact
 tx.patch("contactPage", (p) => p.set(CONTACT));
-log.push("contactPage: intro heading/text, direct access heading/text (email and phones unchanged)");
+log.push(`contactPage: intro heading/text, direct access heading/text, email → ${CONTACT.email} (phones unchanged)`);
 
 // Team
 const team = await client.fetch(`*[_type == "teamMember" && !(_id in path("drafts.**"))]{ _id, name, role }`);

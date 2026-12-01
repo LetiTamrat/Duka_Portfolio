@@ -13,6 +13,8 @@
   /* ── Brand color tokens ─────────────────────────────── */
   --color-canvas: #f1f2f2;
   --color-paper: #ffffff;
+  /* Light gray band: a softer step between canvas sections than full black. */
+  --color-mist: #e3e4e4;
   --color-ink: #0c0c0c;
   --color-accent: #ffaa00;
 
@@ -127,6 +129,35 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero-enter {
+      animation: none;
+    }
+  }
+
+  /* Client logo marquee: the track holds the list twice, so -50% loops seamlessly. */
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+    }
+
+    .marquee-track {
       animation: none;
     }
   }

@@ -174,7 +174,7 @@ export function Header() {
                 ),
               )}
             </ul>
-            <p className="font-mono text-xs text-canvas/50">/ 2026 / duka.creativess@gmail.com</p>
+            <p className="font-mono text-xs text-canvas/50">/ 2026 / contact@duka.agency</p>
           </motion.nav>
         )}
       </AnimatePresence>
