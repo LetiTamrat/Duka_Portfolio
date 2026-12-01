@@ -53,10 +53,10 @@ export function PageHero({ variant, lines, eyebrow, sub, cta, secondaryCta, tall
       }`}
     >
       <AsciiField variant={variant} className="absolute inset-0 -z-20" />
-      {/* Quiet the field behind the headline so it always reads. */}
+      {/* Dim the whole field, then darken it further behind the headline so the text always reads. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(10,9,8,0.62),rgba(10,9,8,0)_100%)]"
+        className="absolute inset-0 -z-10 bg-[rgba(10,9,8,0.4)] [background-image:radial-gradient(ellipse_65%_55%_at_50%_50%,rgba(10,9,8,0.75),rgba(10,9,8,0)_100%)]"
       />
 
       <div className="container-x flex flex-1 flex-col items-center justify-center pb-20 pt-32 text-center">

@@ -62,9 +62,8 @@ export default async function HomePage() {
       </section>
 
       {/* ── What we do ───────────────────────────────────────── */}
-      <section data-theme="dark" className="bg-ink text-canvas">
+      <section className="bg-paper text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
-
           <div>
             <TextReveal
               as="h2"
@@ -72,7 +71,7 @@ export default async function HomePage() {
               className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
             />
             <Reveal delay={0.15} className="mt-6">
-              <p className="max-w-2xl text-lg leading-relaxed text-canvas/65">
+              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
                 Whether you need smoother daily operations, a stronger competitive edge, or
                 consistent customer demand, every engagement starts with understanding how your
                 business creates value and where you want to go next.
@@ -82,30 +81,30 @@ export default async function HomePage() {
             {SERVICES_BY_PILLAR.map((pillar) => (
               <div key={pillar.id} className="mt-14 md:mt-20">
                 <Reveal y={16}>
-                  <h3 className="font-mono text-xs uppercase text-canvas/55 md:text-sm">({pillar.name})</h3>
+                  <h3 className="font-mono text-xs uppercase text-ink/55 md:text-sm">({pillar.name})</h3>
                 </Reveal>
-                <ul className="mt-5 border-t border-canvas/30">
+                <ul className="mt-5 border-t border-ink/25">
                   {pillar.services.map((cap, i) => (
-                    <li key={cap.id} className="border-b border-canvas/30">
+                    <li key={cap.id} className="border-b border-ink/25">
                       <Reveal delay={i * 0.05} y={16}>
                         <Link href={serviceHref(cap)} className="group flex flex-col gap-3 py-6 md:py-7">
                           <div className="flex items-center gap-x-6 gap-y-3 max-md:flex-wrap">
-                            <span aria-hidden className="font-mono text-xs text-canvas/50 md:text-sm">
+                            <span aria-hidden className="font-mono text-xs text-ink/50 md:text-sm">
                               {String(SERVICES.indexOf(cap) + 1).padStart(2, "0")}
                             </span>
-                            <h4 className="text-2xl transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-1.5 group-hover:text-accent md:text-[1.9rem]">
+                            <h4 className="text-2xl transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 md:text-[1.9rem]">
                               {cap.name}
                             </h4>
                             <div className="flex flex-wrap gap-2 md:gap-3">
                               {cap.tags.map((tag) => (
-                                <Tag key={tag} tone="light">
+                                <Tag key={tag} tone="dark">
                                   {tag}
                                 </Tag>
                               ))}
                             </div>
                             <Arrow className="ml-auto shrink-0 text-base transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-accent max-md:hidden" />
                           </div>
-                          <p className="max-w-2xl text-[15px] leading-relaxed text-canvas/60">{cap.blurb}</p>
+                          <p className="max-w-2xl text-[15px] leading-relaxed text-ink/65">{cap.blurb}</p>
                         </Link>
                       </Reveal>
                     </li>
@@ -115,7 +114,7 @@ export default async function HomePage() {
             ))}
 
             <Reveal delay={0.1} className="mt-12">
-              <PillLink href="/services" tone="light">
+              <PillLink href="/services" tone="dark">
                 Explore All Solutions
               </PillLink>
             </Reveal>
