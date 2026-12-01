@@ -7,6 +7,7 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { PageHero } from "@/components/site/PageHero";
+import { SectionIcon } from "@/components/site/SectionIcon";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Arrow, PillLink, Tag } from "@/components/site/ui";
 import { ProjectBento } from "@/components/work/ProjectBento";
@@ -65,18 +66,23 @@ export default async function HomePage() {
       <section className="bg-paper text-ink">
         <div className="container-x studio-grid py-24 md:py-36">
           <div>
-            <TextReveal
-              as="h2"
-              text="Six capabilities. One goal: moving your business forward."
-              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-            />
-            <Reveal delay={0.15} className="mt-6">
-              <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-                Whether you need smoother daily operations, a stronger competitive edge, or
-                consistent customer demand, every engagement starts with understanding how your
-                business creates value and where you want to go next.
-              </p>
-            </Reveal>
+            <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+              <div>
+                <TextReveal
+                  as="h2"
+                  text="Six capabilities. One goal: moving your business forward."
+                  className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+                />
+                <Reveal delay={0.15} className="mt-6">
+                  <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
+                    Whether you need smoother daily operations, a stronger competitive edge, or
+                    consistent customer demand, every engagement starts with understanding how your
+                    business creates value and where you want to go next.
+                  </p>
+                </Reveal>
+              </div>
+              <SectionIcon src="/graphics/process/system.webp" className="max-md:order-first" />
+            </div>
 
             {SERVICES_BY_PILLAR.map((pillar) => (
               <div key={pillar.id} className="mt-14 md:mt-20">

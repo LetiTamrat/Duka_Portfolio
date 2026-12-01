@@ -6,6 +6,7 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { CtaSection } from "@/components/site/CtaSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
+import { SectionIcon } from "@/components/site/SectionIcon";
 import { getTeam } from "@/lib/cms/api";
 import type { TeamMember } from "@/lib/cms/types";
 import { TEAM_GROUPS } from "@/lib/content";
@@ -83,29 +84,32 @@ export default async function AboutPage() {
       {/* ── Why we're here ───────────────────────────────────── */}
       <section className="bg-mist">
         <div className="container-x studio-grid py-24 md:py-36">
-          <div>
-            <TextReveal
-              as="h2"
-              text="Every business comes to us with a goal. Our job is to build what gets you there."
-              className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
-            />
-            <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
-              <p>
-                Behind every growing company is something worth protecting and scaling: a product you
-                believe in, a service customers rely on, and an ambition to lead your market.
-              </p>
-              <p>
-                Yet too many organizations stall because their internal systems, public presentation,
-                and customer outreach pull in different directions. Great design can&rsquo;t fix clunky
-                operations; strong software won&rsquo;t scale without clear positioning and consistent
-                audience engagement.
-              </p>
-              <p>
-                At Duka, we <span className="text-ink">close that gap.</span> We combine commercial
-                strategy, software engineering, visual craft, and demand generation so every part of
-                your business reinforces the next.
-              </p>
-            </Reveal>
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+            <div>
+              <TextReveal
+                as="h2"
+                text="Every business comes to us with a goal. Our job is to build what gets you there."
+                className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
+              />
+              <Reveal delay={0.15} className="mt-8 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink/65">
+                <p>
+                  Behind every growing company is something worth protecting and scaling: a product you
+                  believe in, a service customers rely on, and an ambition to lead your market.
+                </p>
+                <p>
+                  Yet too many organizations stall because their internal systems, public presentation,
+                  and customer outreach pull in different directions. Great design can&rsquo;t fix clunky
+                  operations; strong software won&rsquo;t scale without clear positioning and consistent
+                  audience engagement.
+                </p>
+                <p>
+                  At Duka, we <span className="text-ink">close that gap.</span> We combine commercial
+                  strategy, software engineering, visual craft, and demand generation so every part of
+                  your business reinforces the next.
+                </p>
+              </Reveal>
+            </div>
+            <SectionIcon src="/graphics/process/strategy.webp" className="max-md:order-first" />
           </div>
         </div>
       </section>

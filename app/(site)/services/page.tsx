@@ -63,7 +63,7 @@ export default async function ServicesPage() {
         <section className="container-x studio-grid pb-10 pt-24 md:pb-16 md:pt-36">
           <TextReveal
             as="h2"
-            text="Companies don't invest in systems, visual identity, or campaigns for their own sake. They invest in efficiency, credibility, and sustainable growth. Our integrated approach unites commercial strategy, tailored technology, distinctive visual craft, and audience growth so your business builds strong foundations today and scales smoothly tomorrow."
+            text="Companies don't invest in systems, identity, or campaigns for their own sake. They invest in efficiency, credibility, and growth. That's what we build for."
             stagger={0.02}
             className="max-w-4xl text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.3]"
           />

@@ -53,13 +53,12 @@ export default async function WorkPage() {
           <div>
             <TextReveal
               as="h2"
-              text="A fast-growing agribusiness needing a discoverable digital storefront. A specialty coffee producer preparing to stand out on retail shelves. A healthcare venture getting investor-ready."
+              text="Different industries. Same starting move."
               className="max-w-3xl text-[clamp(2rem,3.4vw,2.75rem)]"
             />
             <Reveal delay={0.15} className="mt-6">
               <p className="max-w-2xl text-lg leading-relaxed text-ink/65">
-                Different industries, different objectives, same starting move: understand the business
-                deeply, then build solutions designed to last.
+                Understand the business deeply, then build solutions designed to last.
               </p>
             </Reveal>
   
