@@ -41,9 +41,9 @@ export default async function WorkPage() {
       <PageHero
         variant="work"
         lines={[
-          { text: "Real businesses.", mark: "*" },
-          { text: "Practical solutions.", mark: "#" },
-          { text: "Measurable forward momentum.", mark: "™" },
+          { text: "Real businesses." },
+          { text: "Practical solutions." },
+          { text: "Measurable forward momentum." },
         ]}
         sub="See how we've partnered with companies across industries to modernize their digital platforms, sharpen how they compete, and strengthen customer engagement."
         cta={{ label: "Explore Projects", href: "#projects" }}

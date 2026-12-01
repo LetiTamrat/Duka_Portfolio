@@ -74,9 +74,9 @@ export default async function AboutPage() {
       <PageHero
         variant="about"
         lines={[
-          { text: "We exist to help", mark: "*" },
-          { text: "businesses grow and", mark: "#" },
-          { text: "keep winning for years.", mark: "™" },
+          { text: "We exist to help" },
+          { text: "businesses grow and" },
+          { text: "keep winning for years." },
         ]}
         sub="We are an integrated digital systems, market positioning, and customer growth partner in Addis Ababa, helping ambitious organizations turn business goals into working tools, trusted presence, and measurable market momentum."
         cta={{ label: "Meet the Team", href: "#team" }}

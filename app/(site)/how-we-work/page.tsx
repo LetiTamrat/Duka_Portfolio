@@ -137,9 +137,9 @@ export default function HowWeWorkPage() {
       <PageHero
         variant="how-we-work"
         lines={[
-          { text: "Every business challenge", mark: "*" },
-          { text: "is different. Our commitment", mark: "#" },
-          { text: "to results stays the same.", mark: "™" },
+          { text: "Every business challenge" },
+          { text: "is different. Our commitment" },
+          { text: "to results stays the same." },
         ]}
         sub="Whether we're building internal business systems, launching an online storefront, sharpening how your company shows up in the market, or accelerating customer demand, we follow a disciplined process built around measurable outcomes."
         cta={{ label: "See Client Results", href: "/work" }}

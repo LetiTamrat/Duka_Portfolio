@@ -44,9 +44,9 @@ export default async function ContactPage() {
       <PageHero
         variant="contact"
         lines={[
-          { text: "Every business", mark: "*" },
-          { text: "breakthrough starts with", mark: "#" },
-          { text: "the right conversation.", mark: "™" },
+          { text: "Every business" },
+          { text: "breakthrough starts with" },
+          { text: "the right conversation." },
         ]}
         sub="Let's talk about your goals and how smarter digital systems, sharper market positioning, and steady customer growth can help you reach them faster."
         cta={{ label: "Start the Conversation", href: "#form" }}

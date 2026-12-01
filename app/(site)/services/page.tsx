@@ -51,10 +51,10 @@ export default async function ServicesPage() {
       <PageHero
         variant="services"
         lines={[
-          { text: "Practical systems,", mark: "*" },
-          { text: "clear positioning, and", mark: "#" },
-          { text: "steady customer growth,", mark: "+" },
-          { text: "built for the years ahead.", mark: "™" },
+          { text: "Practical systems," },
+          { text: "clear positioning, and" },
+          { text: "steady customer growth," },
+          { text: "built for the years ahead." },
         ]}
         sub="We help organizations streamline operations, command authority in their market, and turn audience attention into measurable revenue."
         cta={{ label: "Discuss Your Goals", href: "#form" }}

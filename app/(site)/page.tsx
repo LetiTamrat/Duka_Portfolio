@@ -32,9 +32,9 @@ export default async function HomePage() {
         tall
         lines={[
           { text: "We help businesses" },
-          { text: "operate smarter,", mark: "*" },
-          { text: "stand out clearly,", mark: "#" },
-          { text: "and win more customers.", mark: "™" },
+          { text: "operate smarter," },
+          { text: "stand out clearly," },
+          { text: "and win more customers." },
         ]}
         sub="From tailored business systems and high-converting web platforms to distinctive visual identity, storytelling, and demand generation, we build the tools and market presence your business needs to scale."
         cta={{ label: "Start a Project", href: "/contact" }}
