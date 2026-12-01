@@ -9,7 +9,7 @@ import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { PageHero } from "@/components/site/PageHero";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Arrow, PillLink, Tag } from "@/components/site/ui";
-import { ProjectList } from "@/components/work/ProjectList";
+import { ProjectBento } from "@/components/work/ProjectBento";
 import { getClients, getHome, getTeam } from "@/lib/cms/api";
 import { pageMetadata } from "@/lib/seo";
 import { SERVICES, SERVICES_BY_PILLAR, serviceHref } from "@/lib/services";
@@ -138,7 +138,7 @@ export default async function HomePage() {
               </p>
             </Reveal>
             <div className="mt-14 md:mt-20">
-              <ProjectList projects={home.highlights} />
+              <ProjectBento projects={home.highlights} />
             </div>
             <Reveal delay={0.1} className="mt-12">
               <PillLink href="/work" tone="dark">
